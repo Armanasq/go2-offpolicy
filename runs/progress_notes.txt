@@ -1,3 +1,6 @@
 2026-12-15 22:45:24 +0330 start F1 seeds 0 and 1
 2026-12-15 22:49:46 +0330 start F1 seeds 0 and 1
 2026-12-15 23:34:28 +0330 F1 seeds 0,1: F1_s0  T(0.015)    None s at - M | T(0.012)    None s | last;F1_s1  T(0.015)    None s at - M | T(0.012)    None s | last;
+2026-12-15 23:34:32 +0330 F1: K1 met (seeds 0 and 1 both missed the target within 900 s), seed 2 not run
+2026-12-15 23:34:32 +0330 start F2 seeds 0 and 1
+2026-12-16 00:19:10 +0330 F2 seeds 0,1: F2_s0  T(0.015)    None s at - M | T(0.012)    None s | last;F2_s1  T(0.015)   595.6 s at 14.43 M | T(0.012)   640.7 s | ;

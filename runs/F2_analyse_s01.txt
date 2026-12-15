@@ -1,0 +1,9 @@
+F1_s0  T(0.015)    None s at - M | T(0.012)    None s | last ckpt 900 s P2 0.0165 falls 0 R 51.0 | best P2 0.0132
+F1_s1  T(0.015)    None s at - M | T(0.012)    None s | last ckpt 900 s P2 0.0162 falls 0 R 51.7 | best P2 0.0152
+F2_s0  T(0.015)    None s at - M | T(0.012)    None s | last ckpt 900 s P2 0.0146 falls 0 R 53.1 | best P2 0.0136
+F2_s1  T(0.015)   595.6 s at 14.43 M | T(0.012)   640.7 s | last ckpt 900 s P2 0.0186 falls 0 R 53.1 | best P2 0.0083
+P_s0   T(0.015)   238.3 s at 34.41 M | T(0.012)   252.0 s | last ckpt 654 s P2 0.0138 falls 0 R 44.6 | best P2 0.0063
+P_s1   T(0.015)   299.7 s at 43.58 M | T(0.012)   299.7 s | last ckpt 656 s P2 0.0119 falls 0 R 44.5 | best P2 0.0055
+P_s2   T(0.015)   274.0 s at 38.99 M | T(0.012)   288.0 s | last ckpt 662 s P2 0.0113 falls 0 R 44.2 | best P2 0.0053
+F1 vs PPO: not faster (a seed missed the target within its cap) 
+F2 vs PPO: not faster (a seed missed the target within its cap) 
