@@ -152,3 +152,37 @@ A factor explains part of the plateau if its 2-seed mean plateau is lower than t
 - T4, factor (b): the support has spacing 0.05 to 1e-6, and the hand case r = 0.125, no bootstrap, puts 0.5 / 0.5 on the atoms at 0.10 and 0.15
 - T5, factor (c): the environment built for (c) has tracking_sigma_fine 0.05, and its fine tracking term at a 0.1 m/s error equals exp(−0.01/0.05) = 0.8187 by hand
 - T6, server B: a 60 s F2 run on server B GPU 0 completes, its checkpoints score on the laptop, and its iteration-0 checkpoint gives P2 0.280 ± 0.01 (S2's hand value)
+
+## Step 2. Is the off-policy under-speed what the reward prefers? (2026-12-16, before any step 2 code ran)
+
+### Question and why it decides something
+Step 1 D1 found that the off-policy policies walk 0.016-0.021 m/s slower than commanded on the moving commands and turn in place 0.06-0.10 rad/s short of 0.8 rad/s (CPU, final checkpoints). Step 0 found that F2 ends with a higher in-loop reward than PPO (53.1-53.4 against 52.5-52.7). Two explanations predict different things:
+- R, the reward prefers the bias: the cost terms (torques, energy, action rate, feet) fall faster with speed than the tracking terms rise. Then a policy that tracks more closely earns less reward, and the plateau is a reward-against-metric mismatch that no optimiser change removes.
+- L, learning shortfall: moving closer to the command earns more reward, so the optimiser stops short of the reward's optimum.
+
+Hand calculation (written now): with the fine kernel σ = 0.01, a 0.015 m/s shortfall loses 1 − exp(−0.015²/0.01) = 2.2 % of the fine linear term (weight 1.0), and a 0.08 rad/s turn shortfall loses 1 − exp(−0.08²/0.01) = 47 % of the fine yaw term (weight 0.5). Closing a 2 % speed gap should change the cost terms by about 2 % of their size. The calculation predicts L.
+
+### Probe (evaluation only, no training)
+Training environment (go2_env with run C's settings, laptop GPU), kicks and friction randomisation off, observation noise as in training. Each of the 10 fixed P2 commands is held for 10 s in 32 environments (320 in all, no command resampling). The policy sees the command scaled by s; the reward is always computed against the true command. s ∈ {1.00, 1.02, 1.04, 1.06, 1.08, 1.10, 1.15, 1.20}. Every s uses the same random keys, so the comparison across s is paired environment by environment. Policies: the final checkpoints scored in step 1 D1 (P_s0-2, F1_s0-1, F2_s0-2).
+- R_s: per environment, the sum of the environment's reward over the last 5 s (steps 250-499), averaged over the 9 non-zero commands. A fall ends the sum (masked as in td3.make_eval) and is counted.
+- D_s = R_s − R_1.00, mean over environments, SE from the 32 paired differences of the command-averaged sums.
+- Also recorded: mean body-frame velocity error over the last 2 s (along the command and yaw), and the reward split by term.
+
+### Decision rule (fixed now)
+- A policy's bias is not reward-optimal if some s > 1 gives D_s > 0 by more than 3 SE (3 rather than 2 because 7 scales are tried) and that s reduces its moving-command along-command shortfall or its turn shortfall.
+- Verdict L if at least 4 of the 5 off-policy policies are not reward-optimal. Verdict R if at least 4 of 5 have no s with D_s > 3 SE. Otherwise mixed, and reported as such.
+- Descriptive, no rule: PPO's R_1.00 against F2's on the same commands, and which terms differ.
+- The probe moves the policy along one direction only (a scaled command). Verdict R would then mean only that this direction does not raise the reward, not that the bias is the reward's optimum.
+
+### Answerability
+The hand calculation gives about 0.1 reward per 5 s window from the linear terms on the 7 moving commands and about 1.2 per window on each of the 2 turns, so about 0.35 on the 9-command average, before cost changes. The paired SE is unknown before the smoke run. Rule: if the smoke run's SE of D_1.04 for F2_s0 exceeds 0.03 (3 SE above 0.1, about a third of the expected effect), the environment count is raised before the full run, and that change is reported.
+
+### Smoke test (criteria fixed now)
+- K1, hand value: at step 300 of the smoke rollout, the environment's fine linear tracking term equals exp(−|cmd_xy − v_xy|²/0.01) computed in numpy from the simulator state (body-frame velocity from qpos and qvel), to 1e-4 for every environment
+- K2, independent simulator: at s = 1.00, F2_s0's mean along-command error over the 7 moving commands is negative and within ±0.008 m/s of the CPU value (−0.0167); P_s0's is within ±0.008 of its CPU value (+0.0089)
+- K3, accounting: the environment's reward equals max(0, dt × sum of the scaled terms) to 1e-6 at every step
+- K4, answerability: SE of D_1.04 for F2_s0 as above
+- Warnings in the smoke run are findings
+
+### Budget
+0.5 GPU-h on the laptop GPU, evaluation only. A failed smoke check stops the work until a test finds its cause.
