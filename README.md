@@ -4,6 +4,8 @@ A timed comparison of an off-policy learner (FastTD3, re-implemented in JAX) aga
 
 The deciding measurement is training wall-clock until a policy tracks module 16's 10 fixed commands with P2 ≤ 0.015 m/s and no falls at two consecutive checkpoints. P2 comes from go2-nav-sim's CPU MuJoCo harness, the same code that scored PPO run C on server A.
 
+The full write-up, with the errors, the smoke test, the solver-warning finding and the limits, is `REPORT.md`.
+
 ## Status
 
 Both registered arms are finished, and both are not faster than PPO under the registered rule. Numbers from `results/summary.json`:
