@@ -93,7 +93,7 @@ Registered as step 1 of `PREREG.md` (commit ec792da) before any step 1 run. The 
 
 ### Errors in this step
 1. The scoring loop fetched server B's control run with `rsync` without `-a`. That copied the log but no checkpoints, `eval_p2.py` wrote an empty result for the empty directory, and the analysis skipped the run without a message. I noticed before reading the control's number, fixed the fetch, made `eval_p2.py` refuse a run with no checkpoints, and scored it again. `runs/step1_notes.txt` keeps the wrong line and its correction
-2. Commit d5d3c82 pushed two step 1 run logs with absolute local paths, one of them showing server B's user name. Later commits replace the paths with relative ones, but the public history keeps them, because history is not rewritten
+2. A step 1 commit pushed two run logs with absolute local paths, one of them showing server B's user name. Later commits replaced the paths with relative ones. On 2026-12-16 the history was rewritten so that no commit holds these paths. The five commits from the first leaking one onward have new hashes (e781ce5, 5229615, bb22f7b, aa0fbb2, 127d8fd), and the files at the tip did not change. Earlier commits, including ec792da, keep their hashes
 3. The edit that stripped those paths rewrote `runs/S1a_s1.log` while that run was still writing it, so its later output went to the deleted file. I copied the deleted file from the running process and rebuilt the log. Checkpoints and `progress.jsonl` were not affected. The solver-warning count was recounted on the rebuilt log (0)
 
 ### Smoke test (`smoke_step1.py`)
