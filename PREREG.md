@@ -1,0 +1,102 @@
+# Off-policy RL against PPO on the Go2 joystick task: pre-registration
+
+Step 0 was written on 2026-12-15 (laptop clock) before any code in this repository existed and before any off-policy run. The file is append-only. Its sha256 goes into `PREREG.sha256` before each step runs, and amendments are added only before the results they affect are read.
+
+## Step 0. Question, answerability, budget
+
+### Deciding question
+On the laptop GPU (RTX 4090 Laptop, 16 GiB), does a FastTD3-style off-policy agent trained on the same Go2 MDP as PPO run C reach the tracking target in less training wall-clock time than PPO run C's recipe?
+
+The target is P2 ≤ 0.015 m/s with 0 falls on module 16's 10 fixed commands, met at two consecutive checkpoints. Time-to-target T is the training wall-clock at the first of those two checkpoints.
+
+P2 is the mean over the 10 commands of |mean v_xy over the last 2 s − command|, computed on CPU MuJoCo by module 16's harness (go2-rl `evaluate.py`, fixed mode).
+
+### Why 0.015 and not run C's 0.012
+C's final P2 (0.011955) is one draw from a noisy plateau. I evaluated every saved checkpoint of the two server A seeds of C on the fixed commands before writing this (laptop CPU, go2-rl `evaluate.py`):
+
+| Steps (M) | 0 | 22.9 | 45.9 | 68.8 | 91.8 | 114.7 | 137.6 | 160.6 | 183.5 | 206.4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C P2 | 0.2801 | 0.1114 | 0.0137 | 0.0091 | 0.0119 | 0.0090 | 0.0100 | 0.0086 | 0.0091 | 0.0120 |
+| C_s1 P2 | 0.2808 | 0.1206 | 0.0140 | 0.0098 | 0.0082 | 0.0149 | 0.0083 | 0.0095 | 0.0151 | 0.0129 |
+
+No checkpoint fell. From 68.8 M steps on, P2 is 0.0106 ± 0.0024 (mean ± SD over 14 checkpoints). A threshold of 0.012 met twice in a row would often fail a converged PPO run (C_s1 is under 0.012 at only 4 of its 7 late checkpoints). 0.015 is the level both seeds pass at their first checkpoint after the steep part of the curve, and it sits about 1.8 SD above the plateau mean. Secondary targets, reported but not deciding, are P2 ≤ 0.012 at two consecutive checkpoints, and the in-loop evaluation reward (128 environments, 1000 steps, deterministic policy, the brax PPO convention) as a function of wall-clock.
+
+A standing policy has P2 = (0 + 0.3 + 0.5 + 0.8 + 0.3 + 0.25 + 0.25 + 0 + 0 + 0.4) / 10 = 0.28 m/s by hand, which matches both untrained checkpoints above (0.2801, 0.2808) and serves as a known answer for an untrained actor.
+
+### Wall-clock accounting
+Training wall-clock runs from process start, so JIT compilation and environment construction count. Time spent in the in-loop evaluation is subtracted for both methods; checkpoint writing is not. For brax PPO this is `wall_s − eval/walltime` from `progress.jsonl`. Every timed run has the GPU to itself: no other job of mine runs on it, `nvidia-smi` is checked before each launch, and checkpoints are scored on CPU after the run ends.
+
+### Baseline: PPO run C on the same GPU
+go2-rl `train.py`, unchanged, with C's environment configuration and PPO settings, 8192 environments, `graph_cache_max` 2. To get checkpoints every 2.29 M steps (about 15 s on this GPU) while keeping C's reset cadence (one training-environment reset every 14 × 163840 = 2,293,760 steps, from brax's `ceil(num_timesteps / ((num_evals − 1) × 163840 × num_resets_per_eval))`), the laptop runs use num_timesteps 103,219,200, num_evals 46 and num_resets_per_eval 1. Seeds 0, 1, 2.
+
+What is known before running it: on server A's GPU, C and C_s1 reached the 45.9 M-step checkpoint after 590 s and 681 s of training wall-clock. A 50 M-step fine-tune from C on this laptop ran at 148k env steps/s (training only), so on the laptop PPO should be near the target after about 5-6 min. This sets the bar.
+
+### Off-policy agent (arm F1, primary)
+A JAX re-implementation of FastTD3 (Seo et al. 2025, code at github.com/younggyoseo/FastTD3, commit 229ed59, read in `fast_td3/train.py`, `fast_td3.py`, `fast_td3_utils.py`, `hyperparams.py`) running directly on go2_env (MJX on Warp), so there is no PyTorch-JAX bridge. The settings are FastTD3's `Go1JoystickFlatTerrainArgs`, the closest task it ships:
+- 1024 parallel environments, batch 32768, 8 gradient updates per environment step, actor updated every 2nd critic update, target update rate tau 0.1
+- discount 0.97, exploration noise per environment U(0.2, 0.8) redrawn when the episode ends, target policy noise 0.2 clipped at 0.5
+- distributional critic (C51, 101 atoms on [−10, 10]), clipped double Q, critic MLP 1024-512-256, actor MLP 512-256-128 with tanh output and last-layer init scale 0.01, ReLU
+- AdamW with lr 3e-4 and weight decay 0.1, both networks; no gradient clipping; empirical observation normalisation for actor and critic inputs; asymmetric critic reading the privileged state
+- bf16 mixed precision (FastTD3's default `amp_dtype`)
+
+Deviations, each forced by something stated here:
+- Replay buffer 5120 transitions per environment instead of 10240, set by the memory arithmetic below
+- The critic reads go2_env's 81-number privileged state in full. FastTD3's playground mode assumes the critic input is the actor input with privileged terms appended, which is not how go2_env builds it
+- Episode handling uses brax's `EpisodeWrapper` and `AutoResetWrapper` logic as PPO does, so both methods see the same MDP, including the per-environment start state and friction kept across resets. The true next observation is kept before the reset so that time-limit truncations bootstrap, as in FastTD3
+
+### Arm F2 (secondary)
+F1 with 2 updates per environment step (FastTD3's default `num_updates` outside the Go1 tasks), everything else equal. Run only after F1's seeds, if budget remains. It answers whether a cheaper update schedule trades enough sample efficiency for speed. It does not change the verdict on F1.
+
+### Answerability 1: does the replay buffer fit?
+Per transition, stored in FastTD3's layout as float32 (flags as uint8): actor observation 48 and next 48, critic observation 81 and next 81, action 12, reward 1, so 271 floats = 1084 B, plus 2 B of done and truncation flags, 1086 B.
+
+| Configuration | Transitions | Buffer |
+|---|---|---|
+| FastTD3 Go1 default, 1024 envs × 10240 | 10.49 M | 11.39 GB = 10.6 GiB |
+| F1, 1024 envs × 5120 | 5.24 M | 5.69 GB = 5.3 GiB |
+| 4096 envs × 1280 (not used) | 5.24 M | 5.3 GiB |
+| 8192 envs × 1024 (not used) | 8.39 M | 8.5 GiB |
+
+The rest of the memory: PPO with 8192 environments peaked at 2.2 GB of XLA buffers (4.3 GB pool) on this laptop. The learner's activations at batch 32768 are about 1893 floats per sample per critic network forward (1024 + 512 + 256 + 101), so 0.25 GB per network pass. With two critics, their targets and the backward pass this is about 1.5 GB, plus the actor. F1 should therefore peak near 5.3 + 1 (env at 1024 envs) + 2 (learner) ≈ 8.5 GiB of the laptop's 16 GiB. The default 10240-step buffer would leave about 3 GiB for everything else under XLA's default 75 % memory fraction of 12 GiB, so it does not fit. Server B's 24 GB is shared with other people's jobs and is not needed.
+
+### Answerability 2: can the off-policy agent be faster at all?
+Arithmetic per gradient step at batch 32768, counting multiply-adds of the dense layers only:
+- Critic network forward is 93·1024 + 1024·512 + 512·256 + 256·101 = 776k MAC = 1.55 MFLOP per sample. A critic update evaluates two target critics, two online critics forward and backward (about 3× forward) and one actor forward, about 12.8 MFLOP per sample, so 0.42 TFLOP per update
+- An actor update is about 7.3 MFLOP per sample, 0.24 TFLOP
+- F1 does 8 critic and 4 actor updates per environment step, about 4.3 TFLOP per step of 1024 environments. F2 does 1.1 TFLOP
+
+At an assumed sustained 30 TFLOP/s in bf16 this caps F1 at about 7 iterations/s (7k env steps/s) and F2 at about 28k env steps/s before the cost of stepping the environment. For F1 to beat PPO's roughly 330 s it would have to reach the target in about 2.3 M env steps; F2 in about 9 M. FastTD3's own Playground curves (`data/playground_result.json`, A100) reach most of their final return on the G1 and T1 joystick tasks after 10-20 M env steps. My forecast before measuring is therefore that F1 is slower than PPO here and that F2 is faster only if Go2 is learned in under about 9 M steps. The 30 TFLOP/s figure is a guess. The first GPU measurement in step 1 replaces it with the measured iteration rate.
+
+### Answerability 3: minimum detectable effect
+The outcome per seed is log T. Run-to-run spread of PPO's T is about 10 % (590 s against 681 s on server A, which is also shared). I assume 30 % for the off-policy agent, which has no measurement yet. With 3 seeds per arm, SE of the difference in mean log T = sqrt(0.1²/3 + 0.3²/3) = 0.18. At 80 % power and two-sided α 0.05 with a t critical value for about 3 degrees of freedom (≈ 3.2 + 0.98), the MDE is about 0.76 in log T, a factor of about 2.1. The design can only detect a two-fold difference in either direction. Smaller differences end as inconclusive and will be reported that way. A two-fold speed-up is also about the smallest one that would justify switching algorithms for this task.
+
+Checkpoint resolution: both methods are checkpointed about every 15 s of training, which is 5 % of PPO's expected T.
+
+The instrument itself has no noise (the CPU evaluation is deterministic, reproduced to 3e-14 in go2-estimator-policy), but the policy's P2 varies from checkpoint to checkpoint by SD 0.0024 on PPO's plateau. Two consecutive passes keep a single lucky checkpoint from counting.
+
+### Decision rule (fixed now)
+- Faster: every F1 seed reaches the target, and every F1 T is below every PPO T
+- Not faster: the median F1 T is at least the median PPO T, or any F1 seed fails to reach the target within its cap
+- Inconclusive: anything else
+
+I also report the mean of log(T_F1 / T_PPO) with SE, eval reward against wall-clock for both methods, and P2 at each run's last checkpoint.
+
+### Budget and kill conditions
+- Cap per off-policy run: training wall-clock 3 × the median PPO T measured on the laptop, and at least 15 min
+- K0: a failed smoke check stops the work until a test finds its cause
+- K1: if F1 seeds 0 and 1 both miss the target within the cap, F1 seed 2 is not run and the verdict on F1 is "not faster"
+- K2: total laptop GPU time for this study, including smoke tests, benchmarks and PPO baselines, is 6 GPU-h. When it runs out, work stops whatever the state
+- No hyperparameter tuning of F1 or F2. A run that fails is reported as failed. If F1 does not learn at all (eval reward under 10 at the cap, where untrained policies score 3-7), that is the answer for FastTD3's Go1 settings on this MDP, not an invitation to tune
+- Zero or negative is an acceptable answer
+
+### Smoke test (all criteria fixed before running)
+- S1, known answer from an independent source: PPO policy C's `final.npz` through this repository's evaluation path gives P2 = 0.011955 ± 0.0006 with 0 falls (go2-rl `results.json`, produced on server A)
+- S2, known answer by hand: an untrained F1 actor (iteration 0, last-layer weights ~N(0, 0.01)) exported and scored gives P2 = 0.280 ± 0.01 with 0 falls
+- S3, known answer from an independent source: the in-loop evaluation reward of this repository's JAX evaluation, run on C's final parameters with the C environment, is within ±1.5 of brax's own last logged evaluation of C (45.6 at 206 M steps, SD across 128 environments 4.3, so SE 0.38)
+- S4, consistency: the exported numpy actor reproduces the JAX actor on 1000 normalised observations to 1e-5 (CPU float32 against float64)
+- S5, hand-computed C51 projection: a target with reward 0.25, no bootstrap and atoms spaced 0.2 puts mass 0.75 on the atom at 0.2 and 0.25 on the atom at 0.4
+- S6, byte accounting: the allocated buffer arrays total N × L × 1086 B
+- S7, tiny end-to-end F1 run (1024 envs, real config, about 2 min): losses finite, no warnings, a checkpoint exported and scored on CPU, GPU memory peak within 30 % of the 8.5 GiB estimate (pro-rated for the smaller buffer the smoke run uses)
+
+### Optional secondary arm (EKF velocity error)
+Not registered. It will be registered here only if F1 or F2 is faster than PPO.
