@@ -1,1 +1,2 @@
 2026-12-15 22:14:16 +0330 note: video rendering (1-2 CPU cores + light EGL on the laptop GPU, not a CUDA compute process) ran from about 21:58 to 22:45 local, overlapping P_s1 and probably P_s2; possible small timing confound, compare their sps with P_s0
+2026-12-15 22:45:21 +0330 correction from the main session: the rendering ended at 22:17 local, so it overlapped P_s1 (21:59-22:15) fully and P_s2 (22:15-22:32) for about 2 min. Median training sps: P_s0 165997, P_s1 167149, P_s2 165127, so no visible effect

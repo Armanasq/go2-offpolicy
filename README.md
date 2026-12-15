@@ -25,6 +25,6 @@ GPU scripts run in go2-rl's JAX environment (JAX 0.12.1, brax 0.14.2, flax 0.12,
 ./smoke.sh
 ./run_queue.sh "ppo 0" "ppo 1" "ppo 2"
 python export_ppo.py P_s0 P_s1 P_s2 && python eval_p2.py runs/P_s0/np runs/P_s1/np runs/P_s2/np
-./run_queue.sh "f1 0 990" "f1 1 990" "f1 2 990"
+./run_queue.sh "f1 0 900" "f1 1 900" "f1 2 900"
 python eval_p2.py runs/F1_s0 runs/F1_s1 runs/F1_s2 && python3 analyse.py
 ```

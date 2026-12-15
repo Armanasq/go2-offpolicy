@@ -112,3 +112,7 @@ Implementation details found while writing `td3.py`, `eval_p2.py` and `smoke.py`
 
 ## Amendment 2 (2026-12-15, after the smoke test, before any PPO baseline or F1 timing run)
 The smoke run showed that an untrained F1 actor, evaluated deterministically, scores 18.3 in the in-loop evaluation (it stands, length 834), not the 3-7 of brax's stochastic evaluation of untrained PPO. Step 0's "does not learn at all" line (eval reward under 10 at the cap) is therefore replaced by: eval reward at the cap no more than 5 above the same run's iteration-0 eval reward. This line only labels a failure. It does not change the decision rule or the kill conditions.
+
+## Amendment 3 (2026-12-15, after the PPO baseline, before any F1 or F2 timed run)
+- The PPO median T on the laptop is 274 s (238, 300, 274), so the cap per off-policy run is max(3 × 274, 900) = 900 s of training wall-clock
+- F2 follows the same seed rule as F1: seeds 0 and 1, then seed 2 only if at least one of them reaches the target within the cap. It runs after F1 without waiting, so the GPU does not sit idle
