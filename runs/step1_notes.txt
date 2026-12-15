@@ -5,3 +5,14 @@
 2026-12-16 02:00:52 +0330 scored S1ctl_s0
 2026-12-16 02:04:58 +0330 correction: the 02:00:52 'scored S1ctl_s0' line scored an empty directory (rsync without -a copied no checkpoints, p2.json was {}); removed, rsync fixed, eval_p2 now refuses an empty run
 2026-12-16 02:09:03 +0330 scored S1ctl_s0
+2026-12-16 02:12:34 +0330 end S1a_s1 EXIT 0 0 solver warnings
+2026-12-16 02:12:34 +0330 start S1b_s0 (15772 MiB free)
+2026-12-16 02:12:50 +0330 note: S1a_s1.log was rewritten by a path-stripping edit while the run was writing; the full log was recovered from the open file and rebuilt, recount 0 solver warnings
+2026-12-16 02:13:22 +0330 scored S1a_s1
+2026-12-16 02:32:10 +0330 scored S1c_s0
+2026-12-16 02:34:41 +0330 end S1b_s0 EXIT 0 11 solver warnings
+2026-12-16 02:34:41 +0330 start S1b_s1 (15772 MiB free)
+2026-12-16 02:35:52 +0330 scored S1b_s0
+2026-12-16 02:56:40 +0330 end S1b_s1 EXIT 0 8 solver warnings
+2026-12-16 02:57:33 +0330 scored S1b_s1
+2026-12-16 03:03:07 +0330 scored S1c_s1

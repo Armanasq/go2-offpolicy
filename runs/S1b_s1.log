@@ -1,0 +1,137 @@
+../go2-estimator-policy/.venv-rl/lib/python3.12/site-packages/jaxopt/__init__.py:59: DeprecationWarning: JAXopt is no longer maintained. See https://docs.jax.dev/en/latest/ for alternatives.
+  warnings.warn(
+W1216 02:34:44.623934  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.178 because aliased operand 642 shares instruction with operand 683
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 Laptop GPU" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     ~/.cache/warp/1.20.1
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 0.53 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 0180963 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 e70196f load on device 'cuda:0' took 0.38 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 02489fd load on device 'cuda:0' took 0.30 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_651fd855 651fd85 load on device 'cuda:0' took 4.42 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4a33fc68 4a33fc6 load on device 'cuda:0' took 0.59 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_de18f281 de18f28 load on device 'cuda:0' took 0.78 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_f56c487c f56c487 load on device 'cuda:0' took 0.55 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.32 ms  (cached)
+Module _friction_dof__locals__kernel_e84bd0eb e84bd0e load on device 'cuda:0' took 0.35 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b34363ec b34363e load on device 'cuda:0' took 0.33 ms  (cached)
+Module _efc_contact_init__locals__kernel_bd0acf0f bd0acf0 load on device 'cuda:0' took 0.38 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_478b07c2 54ad3c0 load on device 'cuda:0' took 0.39 ms  (cached)
+Module _efc_contact_update__locals__kernel_c55ef6b6 c55ef6b load on device 'cuda:0' took 0.31 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 0.31 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 0.29 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 0.33 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 0.35 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward c6a6086 load on device 'cuda:0' took 0.93 ms  (cached)
+Module _comvel_branch__locals__kernel_6dd7a07b 6dd7a07 load on device 'cuda:0' took 0.31 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 9fc1fe0 load on device 'cuda:0' took 0.64 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.37 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 0.30 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.30 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 0.29 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_fe00ac92 0e61495 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _solve_init_dof__locals__kernel_97dec1c4 97dec1c load on device 'cuda:0' took 0.30 ms  (cached)
+Module _inertia_scale__locals__kernel_df223018 df22301 load on device 'cuda:0' took 0.34 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver 8da1eba load on device 'cuda:0' took 0.39 ms  (cached)
+Module _mul_jac_vec_kernel__locals__kernel_7f9a436f 7f9a436 load on device 'cuda:0' took 0.30 ms  (cached)
+Module mul_m_kernel__locals___mul_m_743d2078 743d207 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _update_constraint_efc__locals__kernel_f88fb519 f88fb51 load on device 'cuda:0' took 0.32 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_b9b7c3d5 b9b7c3d load on device 'cuda:0' took 0.30 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_902b3c52 902b3c5 load on device 'cuda:0' took 0.30 ms  (cached)
+Module _update_gradient_grad__locals__kernel_90c32388 90c3238 load on device 'cuda:0' took 0.29 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_225a8d88 956197b load on device 'cuda:0' took 0.58 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_2f87a421 eae6c2d load on device 'cuda:0' took 0.58 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_3bf60656 6617dad load on device 'cuda:0' took 0.47 ms  (cached)
+Module _solve_done__locals__kernel_6032df01 6032df0 load on device 'cuda:0' took 0.31 ms  (cached)
+buffer 5.303 GiB = 1024 x 5120 x 1086.0 B
+W1216 02:34:51.500628  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 02:34:51.500673  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+Module _compute_damping_deriv__locals__kernel_8016f5e4 8016f5e load on device 'cuda:0' took 0.43 ms  (cached)
+Module _euler_damp_qfrc__locals__kernel_31afc350 31afc35 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _next_velocity__locals__kernel_6adea783 6adea78 load on device 'cuda:0' took 0.34 ms  (cached)
+Module _next_position__locals__kernel_cfe076c2 cfe076c load on device 'cuda:0' took 0.35 ms  (cached)
+[02:34:59] it      0 steps   0.00M train     6.0s eval R  14.58 len  761.3 | qf nan q[nan,nan] actor nan envR nan peak 6.17 GB
+W1216 02:35:01.590275  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.185 because aliased operand 658 shares instruction with operand 659
+W1216 02:35:12.603417  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.185 because aliased operand 658 shares instruction with operand 659
+W1216 02:35:33.289620  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 02:35:33.289683  433626 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+[02:35:42] it    376 steps   0.39M train    38.6s eval R  16.65 len  902.7 | qf 5.081 q[-0.00,0.38] actor -0.239 envR 0.0099 peak 6.64 GB
+[02:36:04] it    752 steps   0.77M train    53.6s eval R  17.93 len  915.5 | qf 4.322 q[-0.00,0.94] actor -0.397 envR 0.0123 peak 6.66 GB
+[02:36:25] it   1128 steps   1.16M train    68.7s eval R  21.50 len  966.4 | qf 4.288 q[-0.00,1.20] actor -0.488 envR 0.0131 peak 6.66 GB
+[02:36:46] it   1504 steps   1.54M train    83.7s eval R  21.83 len  923.2 | qf 4.397 q[-0.00,1.35] actor -0.580 envR 0.0143 peak 6.66 GB
+[02:37:07] it   1880 steps   1.93M train    98.7s eval R  24.81 len  980.0 | qf 4.438 q[-0.00,1.42] actor -0.641 envR 0.0146 peak 6.66 GB
+[02:37:28] it   2256 steps   2.31M train   113.8s eval R  25.35 len  976.8 | qf 4.432 q[-0.00,1.48] actor -0.681 envR 0.0151 peak 6.66 GB
+[02:37:50] it   2632 steps   2.70M train   128.8s eval R  24.99 len  990.7 | qf 4.434 q[-0.00,1.55] actor -0.717 envR 0.0163 peak 6.66 GB
+[02:38:11] it   3008 steps   3.08M train   143.8s eval R  25.87 len  985.6 | qf 4.376 q[-0.00,1.62] actor -0.755 envR 0.0158 peak 6.66 GB
+[02:38:32] it   3384 steps   3.47M train   158.8s eval R  28.81 len  996.8 | qf 4.383 q[-0.00,1.66] actor -0.791 envR 0.0182 peak 6.66 GB
+[02:38:54] it   3760 steps   3.85M train   173.9s eval R  30.00 len  998.9 | qf 4.392 q[-0.00,1.66] actor -0.829 envR 0.0181 peak 6.66 GB
+[02:39:15] it   4136 steps   4.24M train   188.9s eval R  29.55 len 1000.0 | qf 4.422 q[-0.00,1.68] actor -0.868 envR 0.0202 peak 6.66 GB
+[02:39:37] it   4512 steps   4.62M train   204.0s eval R  33.03 len 1000.0 | qf 4.451 q[-0.00,1.70] actor -0.909 envR 0.0225 peak 6.66 GB
+[02:39:59] it   4888 steps   5.01M train   219.0s eval R  34.38 len 1000.0 | qf 4.499 q[-0.00,1.72] actor -0.945 envR 0.0237 peak 6.66 GB
+[02:40:21] it   5264 steps   5.39M train   234.2s eval R  36.82 len 1000.0 | qf 4.556 q[-0.00,1.73] actor -0.987 envR 0.0236 peak 6.66 GB
+[02:40:44] it   5640 steps   5.78M train   249.3s eval R  37.36 len 1000.0 | qf 4.624 q[-0.00,1.75] actor -1.035 envR 0.0243 peak 6.66 GB
+[02:41:06] it   6016 steps   6.16M train   264.5s eval R  40.73 len 1000.0 | qf 4.689 q[-0.00,1.76] actor -1.071 envR 0.0251 peak 6.66 GB
+[02:41:29] it   6392 steps   6.55M train   279.6s eval R  40.60 len 1000.0 | qf 4.782 q[0.00,1.77] actor -1.107 envR 0.0268 peak 6.66 GB
+[02:41:52] it   6768 steps   6.93M train   294.6s eval R  42.55 len 1000.0 | qf 4.854 q[-0.00,1.78] actor -1.144 envR 0.0284 peak 6.66 GB
+[02:42:14] it   7144 steps   7.32M train   309.6s eval R  44.16 len 1000.0 | qf 4.925 q[0.00,1.78] actor -1.178 envR 0.0290 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:42:37] it   7520 steps   7.70M train   324.7s eval R  44.45 len 1000.0 | qf 4.974 q[0.00,1.78] actor -1.212 envR 0.0300 peak 6.66 GB
+[02:43:00] it   7896 steps   8.09M train   339.7s eval R  46.69 len  993.9 | qf 4.968 q[0.00,1.79] actor -1.244 envR 0.0303 peak 6.66 GB
+[02:43:23] it   8272 steps   8.47M train   354.8s eval R  48.10 len 1000.0 | qf 4.968 q[0.00,1.79] actor -1.283 envR 0.0309 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:43:45] it   8648 steps   8.86M train   369.8s eval R  48.16 len 1000.0 | qf 4.969 q[0.00,1.79] actor -1.317 envR 0.0316 peak 6.66 GB
+linesearch iterations limit reached - please increase ls_iterations beyond 50
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+[02:44:08] it   9024 steps   9.24M train   384.9s eval R  47.93 len 1000.0 | qf 5.008 q[0.00,1.80] actor -1.348 envR 0.0310 peak 6.66 GB
+[02:44:31] it   9400 steps   9.63M train   399.9s eval R  48.52 len 1000.0 | qf 5.049 q[0.00,1.81] actor -1.373 envR 0.0326 peak 6.66 GB
+[02:44:53] it   9776 steps  10.01M train   415.0s eval R  49.82 len 1000.0 | qf 5.069 q[0.02,1.81] actor -1.394 envR 0.0328 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:45:16] it  10152 steps  10.40M train   430.0s eval R  49.25 len 1000.0 | qf 5.066 q[0.02,1.81] actor -1.414 envR 0.0327 peak 6.66 GB
+[02:45:38] it  10528 steps  10.78M train   445.1s eval R  50.82 len 1000.0 | qf 5.029 q[0.01,1.80] actor -1.434 envR 0.0323 peak 6.66 GB
+[02:46:01] it  10904 steps  11.17M train   460.1s eval R  50.18 len 1000.0 | qf 5.026 q[0.00,1.81] actor -1.449 envR 0.0318 peak 6.66 GB
+[02:46:23] it  11280 steps  11.55M train   475.1s eval R  51.07 len  995.3 | qf 5.031 q[0.01,1.80] actor -1.462 envR 0.0328 peak 6.66 GB
+[02:46:46] it  11656 steps  11.94M train   490.2s eval R  50.71 len 1000.0 | qf 5.037 q[0.00,1.80] actor -1.471 envR 0.0327 peak 6.66 GB
+[02:47:08] it  12032 steps  12.32M train   505.2s eval R  51.34 len 1000.0 | qf 5.018 q[0.02,1.80] actor -1.480 envR 0.0325 peak 6.66 GB
+[02:47:30] it  12408 steps  12.71M train   520.3s eval R  50.92 len 1000.0 | qf 5.007 q[0.01,1.80] actor -1.488 envR 0.0326 peak 6.66 GB
+[02:47:53] it  12784 steps  13.09M train   535.3s eval R  51.69 len 1000.0 | qf 4.998 q[0.00,1.81] actor -1.497 envR 0.0327 peak 6.66 GB
+[02:48:15] it  13160 steps  13.48M train   550.3s eval R  51.95 len 1000.0 | qf 5.001 q[0.00,1.81] actor -1.502 envR 0.0320 peak 6.66 GB
+[02:48:37] it  13536 steps  13.86M train   565.4s eval R  51.69 len 1000.0 | qf 5.012 q[0.01,1.81] actor -1.507 envR 0.0342 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:49:00] it  13912 steps  14.25M train   580.5s eval R  52.05 len 1000.0 | qf 5.023 q[0.03,1.81] actor -1.512 envR 0.0334 peak 6.66 GB
+[02:49:22] it  14288 steps  14.63M train   595.7s eval R  52.36 len 1000.0 | qf 5.026 q[0.00,1.81] actor -1.513 envR 0.0326 peak 6.66 GB
+[02:49:45] it  14664 steps  15.02M train   610.9s eval R  51.77 len 1000.0 | qf 5.024 q[0.02,1.81] actor -1.517 envR 0.0331 peak 6.66 GB
+[02:50:07] it  15040 steps  15.40M train   626.0s eval R  52.60 len 1000.0 | qf 5.016 q[0.00,1.81] actor -1.521 envR 0.0334 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:50:29] it  15416 steps  15.79M train   641.0s eval R  53.39 len 1000.0 | qf 5.018 q[0.00,1.81] actor -1.525 envR 0.0343 peak 6.66 GB
+[02:50:51] it  15792 steps  16.17M train   656.1s eval R  52.88 len 1000.0 | qf 5.020 q[0.00,1.82] actor -1.526 envR 0.0335 peak 6.66 GB
+[02:51:13] it  16168 steps  16.56M train   671.1s eval R  52.86 len 1000.0 | qf 5.020 q[0.02,1.82] actor -1.530 envR 0.0310 peak 6.66 GB
+[02:51:35] it  16544 steps  16.94M train   686.1s eval R  52.38 len 1000.0 | qf 5.018 q[0.00,1.82] actor -1.532 envR 0.0331 peak 6.66 GB
+[02:51:57] it  16920 steps  17.33M train   701.2s eval R  52.59 len 1000.0 | qf 5.011 q[0.00,1.82] actor -1.535 envR 0.0333 peak 6.66 GB
+linesearch iterations limit reached - please increase ls_iterations beyond 50
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+[02:52:19] it  17296 steps  17.71M train   716.2s eval R  52.35 len 1000.0 | qf 5.020 q[0.02,1.82] actor -1.535 envR 0.0333 peak 6.66 GB
+[02:52:41] it  17672 steps  18.10M train   731.3s eval R  53.01 len 1000.0 | qf 5.013 q[0.00,1.82] actor -1.537 envR 0.0337 peak 6.66 GB
+[02:53:03] it  18048 steps  18.48M train   746.4s eval R  53.19 len 1000.0 | qf 5.013 q[0.01,1.82] actor -1.539 envR 0.0332 peak 6.66 GB
+solver iterations limit reached - please increase iterations beyond 100
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+[02:53:25] it  18424 steps  18.87M train   761.6s eval R  53.41 len 1000.0 | qf 5.009 q[0.01,1.82] actor -1.539 envR 0.0334 peak 6.66 GB
+[02:53:47] it  18800 steps  19.25M train   776.7s eval R  53.32 len 1000.0 | qf 5.001 q[0.03,1.82] actor -1.541 envR 0.0332 peak 6.66 GB
+[02:54:09] it  19176 steps  19.64M train   791.8s eval R  52.76 len 1000.0 | qf 5.010 q[0.01,1.83] actor -1.541 envR 0.0291 peak 6.66 GB
+[02:54:31] it  19552 steps  20.02M train   806.9s eval R  52.99 len 1000.0 | qf 5.001 q[0.03,1.83] actor -1.542 envR 0.0333 peak 6.66 GB
+[02:54:53] it  19928 steps  20.41M train   822.0s eval R  52.78 len 1000.0 | qf 5.001 q[0.06,1.83] actor -1.544 envR 0.0332 peak 6.66 GB
+[02:55:15] it  20304 steps  20.79M train   837.0s eval R  53.83 len 1000.0 | qf 5.000 q[0.00,1.83] actor -1.544 envR 0.0333 peak 6.66 GB
+[02:55:37] it  20680 steps  21.18M train   852.1s eval R  52.77 len 1000.0 | qf 5.004 q[0.02,1.83] actor -1.544 envR 0.0342 peak 6.66 GB
+[02:55:58] it  21056 steps  21.56M train   867.2s eval R  52.84 len 1000.0 | qf 4.996 q[0.00,1.83] actor -1.548 envR 0.0338 peak 6.66 GB
+[02:56:20] it  21432 steps  21.95M train   882.2s eval R  53.22 len 1000.0 | qf 5.009 q[0.02,1.83] actor -1.545 envR 0.0335 peak 6.66 GB
+[02:56:39] it  21744 steps  22.27M train   894.6s eval R  53.05 len 1000.0 | qf 5.012 q[0.01,1.83] actor -1.547 envR 0.0330 peak 6.66 GB
+done: 21744 iterations, 22.27 M env steps, train 895 s, eval 421 s
+EXIT 0

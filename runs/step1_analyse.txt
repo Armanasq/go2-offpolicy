@@ -1,0 +1,14 @@
+F2_s0     plateau P2 0.01699 over 20 checkpoints, falls 0, last step 22.27 M
+F2_s1     plateau P2 0.01815 over 20 checkpoints, falls 0, last step 22.22 M
+F2_s2     plateau P2 0.01859 over 19 checkpoints, falls 0, last step 22.32 M
+S1ctl_s0  plateau P2 0.01761 over 20 checkpoints, falls 0, last step 22.27 M
+S1a_s0    plateau P2 0.01616 over 20 checkpoints, falls 0, last step 22.27 M
+S1a_s1    plateau P2 0.01397 over 20 checkpoints, falls 0, last step 22.27 M
+S1b_s0    plateau P2 0.01703 over 20 checkpoints, falls 0, last step 22.27 M
+S1b_s1    plateau P2 0.01850 over 20 checkpoints, falls 0, last step 22.27 M
+S1c_s0    plateau P2 0.02118 over 20 checkpoints, falls 0, last step 22.27 M
+S1c_s1    plateau P2 0.01937 over 20 checkpoints, falls 0, last step 22.27 M
+control - F2_s0 = +0.00062 -> within MDE
+(a) clip     plateau [0.01616 0.01397] mean 0.01506  diff -0.00285 +- 0.00102  -> no detectable effect
+(b) support  plateau [0.01703 0.0185 ] mean 0.01776  diff -0.00015 +- 0.00083  -> no detectable effect
+(c) kernel   plateau [0.02118 0.01937] mean 0.02028  diff +0.00237 +- 0.00091  -> no detectable effect

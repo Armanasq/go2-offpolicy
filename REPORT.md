@@ -80,9 +80,58 @@ All four warnings came under unclipped exploration, none in 52 M steps under the
 
 ## What this does not show
 - That off-policy RL is slower than PPO for Go2 in general. This tests FastTD3's published Go1 settings (F1) and one cheaper schedule (F2), untuned, against a PPO recipe that runs A to D had tuned for this reward and target. Tuning was excluded by the pre-registration
-- Why the off-policy plateau is about 2× higher. Candidates, none tested: the C51 support of ±10 at 0.2 spacing is coarse relative to Q values of 0-1.8; the narrow tracking kernel (σ 0.01) gives a reward gradient the critic may not resolve; the actor is optimised against a critic trained only on noisy, unclipped exploration
+- Why the off-policy plateau is about 2× higher. Candidates at the time, tested one at a time in step 1 below: the C51 support of ±10 at 0.2 spacing is coarse relative to Q values of 0-1.8; the narrow tracking kernel (σ 0.01) gives a reward gradient the critic may not resolve; the actor is optimised against a critic trained only on noisy, unclipped exploration
 - Behaviour on another GPU. FastTD3 was tuned for an A100 80 GB, and the ratio may change on faster hardware
 - Small differences. With 3 PPO seeds and 2-3 off-policy seeds, only differences of about 2× in T are resolvable
 
 ## GPU time
 About 3.6 GPU-h on the laptop GPU (PPO 0.83, F1 0.75 including the out-of-memory launch, F2 1.1, smoke, diagnostics and the deterministic PPO evaluation about 0.9), within the 6 GPU-h budget. No time was used on server A or server B. The EKF arm was not registered, because step 0 allowed it only if F1 or F2 was faster than PPO.
+
+## Step 1: why the off-policy plateau is twice PPO's (2026-12-16)
+
+Registered as step 1 of `PREREG.md` (commit ec792da) before any step 1 run. The outcome is a run's plateau P2, the median P2 over its checkpoints between 15 M and 22.3 M env steps. F2's three seeds give 0.01699, 0.01815 and 0.01859 (mean 0.01791, SD 0.00083), PPO 0.0088, so the gap is 0.0091. A two-seed arm against the three F2 seeds has SE 0.00076 and an MDE of 0.0032. A factor explains part of the plateau if it lowers the plateau by more than 2 SE and by at least 0.0032; it makes it worse if it raises it by the same margins.
+
+### Errors in this step
+1. The scoring loop fetched server B's control run with `rsync` without `-a`. That copied the log but no checkpoints, `eval_p2.py` wrote an empty result for the empty directory, and the analysis skipped the run without a message. I noticed before reading the control's number, fixed the fetch, made `eval_p2.py` refuse a run with no checkpoints, and scored it again. `runs/step1_notes.txt` keeps the wrong line and its correction
+2. Commit d5d3c82 pushed two step 1 run logs with absolute local paths, one of them showing server B's user name. Later commits replace the paths with relative ones, but the public history keeps them, because history is not rewritten
+3. The edit that stripped those paths rewrote `runs/S1a_s1.log` while that run was still writing it, so its later output went to the deleted file. I copied the deleted file from the running process and rebuilt the log. Checkpoints and `progress.jsonl` were not affected. The solver-warning count was recounted on the rebuilt log (0)
+
+### Smoke test (`smoke_step1.py`)
+
+| Check | Criterion | Measured | Result |
+|---|---|---|---|
+| T1, known answer from server A | PPO C P2 = 0.011955 ± 0.0006, 0 falls | 0.0119552258586, 0 falls | PASS |
+| T2, D1 reproduces P2 | C's P2 to 1e-12 | difference 0.0 | PASS |
+| T3, clipped exploration | every stored action in [−1, 1]; some outside without clipping | max 1.0; base max 3.08, 7.0 % outside | PASS |
+| T4, support ±2.5 with 101 atoms | spacing 0.05 to 1e-6; hand case r = 0.125 gives 0.5 / 0.5 on 0.10 and 0.15 | spacing error 2.9e-7, projection error 0 | PASS |
+| T5, kernel σ 0.05 | fine term at a 0.1 m/s error = exp(−0.2) = 0.81873 | 0.81873 | PASS |
+| T6, server B | run completes, scores on the laptop, untrained P2 0.280 ± 0.01 | 400 iterations, checkpoints 0.2805-0.2807, 0 falls | PASS |
+
+The smoke warnings were the jaxopt and XLA notes of step 0, plus a ResourceWarning from an unclosed `np.load` in `eval_p2.py`, my bug, now fixed.
+
+### D1: what the excess error is (written before any D2 result was read)
+`d1_decompose.py` splits each policy's P2 by command into the error along the commanded velocity (signed), across it, in yaw rate, and the within-window SD and drift. It reproduces P2 exactly for all 8 final policies and for C. At the final checkpoints PPO's mean along-command error is +0.0010 m/s, F1's −0.0140 and F2's −0.0147. Over all plateau checkpoints (exploratory, 59 for F2 and 14 for PPO), F2 walks 0.01-0.03 m/s slower than commanded on every moving command, in 98 % of checkpoint-command pairs, and turns in place about 0.08 rad/s short of 0.8 rad/s. PPO's along-command error has no consistent sign (negative in 55 %). Within-window SD (0.008 against 0.009) and drift are the same size in both. The off-policy policies stand still better than PPO (0.001 against 0.008). The excess is a steady under-speed bias, not jitter. Tables are in `results/d1_summary.txt`.
+
+### D2: one factor at a time, F2 settings, 21744 iterations (22.3 M env steps)
+
+| Arm | Seed 0 | Seed 1 | Mean | Difference from F2 ± SE | Verdict | Solver warnings per run |
+|---|---|---|---|---|---|---|
+| F2, step 0 (3 seeds) | 0.01699 | 0.01815 | 0.01791 | | | 6, 8, 12 |
+| Control, F2 seed 0 again on server B | 0.01761 | | | +0.00062 against F2 seed 0 | within the MDE, no kill | 8 |
+| (a) exploration clipped to ±1 | 0.01616 | 0.01397 | 0.01506 | −0.00285 ± 0.00102 | no detectable effect | 0, 0 |
+| (b) C51 support ±2.5, 101 atoms | 0.01703 | 0.01850 | 0.01776 | −0.00015 ± 0.00083 | no detectable effect | 11, 8 |
+| (c) tracking_sigma_fine 0.05 | 0.02118 | 0.01937 | 0.02028 | +0.00237 ± 0.00091 | no detectable effect | 10, 7 |
+
+F2's third seed is 0.01859. Every run has 20 plateau checkpoints and none fell. Runs (a) and (b) ran on the laptop GPU, (c) and the control on server B GPU 0. The control reproduces F2 seed 0 within 0.0006 on the other GPU, so the kill condition was not met and the ablations stand.
+
+Under the registered rule none of the three factors explains part of the plateau, and none makes it worse. Clipping comes closest: both seeds' plateaus are lower, the difference is 2.8 SE, but at 0.0029 it is below the MDE, and even at face value it would close about a third of the 0.0091 gap. The wider kernel raised both seeds by 0.0024 (2.6 SE), also below the MDE. The coarse C51 support makes no difference. A two-seed arm here cannot resolve effects of about 0.003; with the same SD it would take about 5 seeds in the factor arm against the 3 F2 seeds to resolve 0.0029.
+
+The solver-warning counts test step 0's diagnosis on runs it did not see. Both clipped runs have 0 warnings and all five unclipped full-length step 1 runs have 7-11, so the warnings come from unclipped exploration.
+
+### What step 1 does not show
+- Whether clipping lowers the plateau by about 0.003. The data are consistent with it, but the rule was not met
+- Factors in combination, or factors not tested here, such as the actor's learning rate, the discount, or the observation normaliser. The under-speed bias found in D1 is still unexplained
+- The kernel arm trains on a different reward, so its in-loop reward cannot be compared with the others; P2 is scored the same way for all arms
+
+### GPU time, step 1
+About 3.0 GPU-h of the 4 budgeted. The laptop GPU ran the smoke test and the four (a) and (b) runs, about 22 min each, 1.5 h. Server B GPU 0 ran T6, the control and the two (c) runs, about 30 min each, 1.5 h. That GPU was shared with another user's load at 85-100 % utilisation, so it ran about 15 iterations/s against the laptop's 24. No server A GPU was used.

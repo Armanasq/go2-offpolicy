@@ -18,12 +18,23 @@ Both registered arms are finished, and both are not faster than PPO under the re
 
 F1 met kill condition K1, so its seed 2 was not run. Both off-policy arms bring P2 to about 0.02 m/s within 330-375 s and then plateau at 0.017-0.023 m/s, about twice PPO's plateau of 0.008-0.0095 m/s. On the deterministic in-loop reward, PPO reaches 45 after 238-260 s, F2 after 347-390 s and F1 after 437-469 s. F2 ends marginally above PPO (53.1-53.4 against 52.5-52.7) while still tracking the fixed commands about twice as coarsely. `runs/F1_note.md` has the F1 verdict.
 
+Step 1 (registered in `PREREG.md` before it ran) asked why the plateau is twice PPO's. The excess is a steady under-speed bias: the off-policy policies walk 0.01-0.03 m/s slower than commanded on every moving command, while their jitter matches PPO's. Changing one factor at a time in F2 (2 seeds each, 22.3 M env steps), none met the registered rule of a change of more than 2 SE and at least 0.0032 m/s in plateau P2:
+
+| Factor | Plateau P2, seeds 0 and 1 | Difference from F2's 0.0179 ± SE |
+|---|---|---|
+| Exploration noise clipped to ±1 | 0.0162, 0.0140 | −0.0029 ± 0.0010 |
+| C51 support ±2.5, 101 atoms | 0.0170, 0.0185 | −0.0002 ± 0.0008 |
+| Tracking kernel σ 0.05 | 0.0212, 0.0194 | +0.0024 ± 0.0009 |
+
+A re-run of F2 seed 0 on server B landed within 0.0006 of the original. `results/step1.json` has the numbers and `REPORT.md` the details.
+
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
 - `ppo_baseline.py` runs go2-rl `train.py` unchanged (run C's recipe) and writes here
 - `eval_p2.py` scores checkpoints on CPU (P2, falls), `export_ppo.py` converts PPO checkpoints for it
 - `ppo_det_eval.py` re-evaluates PPO checkpoints with `td3.py`'s deterministic evaluation, for the secondary reward curves
 - `analyse.py` computes time-to-target and applies the registered decision rule
+- `d1_decompose.py` splits P2 into along-command, cross-command and yaw error, `run_step1.sh` and `score_step1.sh` run and score step 1, and `step1_analyse.py` applies its rule
 - `smoke.py`, `smoke.sh` are the smoke test (S1-S7 in `PREREG.md`), with outputs in `smoke/`
 - `run_queue.sh` runs the timed jobs one at a time and refuses to start if anything else is on the GPU
 - `runs/<name>/` holds `config.json`, `progress.jsonl` and `p2.json` per run. Checkpoints are not committed
