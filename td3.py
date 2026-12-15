@@ -40,7 +40,9 @@ C_ENV = json.loads(json.loads((RL / 'runs' / 'C' / 'config.json').read_text())['
 F1 = dict(num_envs=1024, buffer_per_env=5120, batch=32768, num_updates=8, policy_frequency=2, tau=0.1, gamma=0.97,
           std_min=0.2, std_max=0.8, policy_noise=0.2, noise_clip=0.5, num_atoms=101, v_min=-10.0, v_max=10.0,
           critic_hidden=1024, actor_hidden=512, init_scale=0.01, lr=3e-4, weight_decay=0.1, learning_starts=10,
-          bf16=True, norm_eps=1e-2, episode_length=1000)
+          bf16=True, norm_eps=1e-2, episode_length=1000,
+          clip_explore=False,   # step 1 factor (a): clip the exploration action to [-1, 1] (FastTD3 does not)
+          env={})               # step 1 factor (c): go2_env overrides on top of run C's settings
 
 
 class KeepNextObs(Wrapper):
@@ -186,6 +188,8 @@ def make_trainer(cfg, env):
         o, co = st.obs['state'], st.obs['privileged_state']
         nst = dict(o=norm_update(nst['o'], o), co=norm_update(nst['co'], co))
         a = lr.actor.apply(p['actor'], norm(nst['o'], o, c['norm_eps'])) + jax.random.normal(k_act, (N, lr.n_act)) * sig
+        if c['clip_explore']:
+            a = jnp.clip(a, -1.0, 1.0)
         st = env.step(st, a)
         nx = st.info['next_obs']; i = ptr % L
         put = lambda b, x: jax.lax.dynamic_update_index_in_dim(b, x.astype(b.dtype), i, 1)  # noqa: E731
@@ -222,8 +226,8 @@ def make_trainer(cfg, env):
 
 
 # ---------------------------------------------------------------- evaluation (brax PPO's in-loop convention)
-def make_eval(n=128, steps=1000):
-    env = EpisodeWrapper(VmapWrapper(go2_env.Go2Joystick(num_envs=n, **C_ENV)), steps, 1)
+def make_eval(n=128, steps=1000, **over):
+    env = EpisodeWrapper(VmapWrapper(go2_env.Go2Joystick(num_envs=n, **(C_ENV | over))), steps, 1)
 
     def run(pi, key):
         """pi(obs_state, key) -> action. Returns mean over environments of the episode reward (sum while not yet done) and
@@ -272,14 +276,16 @@ def main():
     ap.add_argument('--ckpt_s', type=float, default=15.0, help='checkpoint every this many seconds of training')
     ap.add_argument('--chunk', type=int, default=8, help='iterations per jitted call')
     ap.add_argument('--cfg', type=str, default='{}', help='JSON overrides of F1')
+    ap.add_argument('--max_it', type=int, default=None, help='stop after this many iterations (step 1)')
+    ap.add_argument('--ckpt_it', type=int, default=None, help='checkpoint every this many iterations instead of ckpt_s')
     a = ap.parse_args()
     cfg = F1 | json.loads(a.cfg)
     out = HERE / 'runs' / a.name; out.mkdir(parents=True, exist_ok=True)
     (out / 'config.json').write_text(json.dumps(dict(args=vars(a), cfg=cfg, env=C_ENV, jax=jax.__version__, devices=str(jax.devices()),
                                                      cuda_visible=os.environ.get('CUDA_VISIBLE_DEVICES'),
                                                      date_u=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), indent=1))
-    env = make_env(cfg['num_envs'])
-    run_eval = make_eval()
+    env = make_env(cfg['num_envs'], **cfg['env'])
+    run_eval = make_eval(**cfg['env'])
     t0 = time.time()        # after building both environments, as go2-rl train.py sets its t0 (PREREG amendment 1)
     lr, chunk = make_trainer(cfg, env)
     key = jax.random.PRNGKey(a.seed); key, k_env, k_p, k_sig, k_ev = jax.random.split(key, 5)
@@ -319,16 +325,18 @@ def main():
             print('WARNING non-finite metrics', m, flush=True)
         return train_s
 
-    last_ck = checkpoint(carry, {})
+    last_ck = checkpoint(carry, {}); last_it = 0
     while True:
         carry, m = chunk(carry, a.chunk); it += a.chunk
         m = jax.device_get(m)
         if it == a.chunk:
             cap_graphs()
         train_s = time.time() - t0 - eval_s
-        if train_s - last_ck >= a.ckpt_s or train_s >= a.cap_s:
-            last_ck = checkpoint(carry, m)
-            if last_ck >= a.cap_s:
+        stop = train_s >= a.cap_s or (a.max_it is not None and it >= a.max_it)
+        due = (it - last_it >= a.ckpt_it) if a.ckpt_it else (train_s - last_ck >= a.ckpt_s)
+        if due or stop:
+            last_ck = checkpoint(carry, m); last_it = it
+            if stop:
                 break
     log.close()
     print(f'done: {it} iterations, {it * cfg["num_envs"] / 1e6:.2f} M env steps, train {last_ck:.0f} s, eval {eval_s:.0f} s',

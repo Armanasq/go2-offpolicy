@@ -1,0 +1,35 @@
+{
+ "T4_support": {
+  "spacing_err": [
+   2.4959444999694824e-07,
+   -2.868473529815674e-07
+  ],
+  "proj_err": 0.0,
+  "result": "PASS"
+ },
+ "T5_kernel": {
+  "sigma": 0.05,
+  "term": 0.8187307715415955,
+  "want": 0.8187307530779818,
+  "result": "PASS"
+ },
+ "T3_clip_False": {
+  "max_abs": 3.084207057952881,
+  "frac_outside": 0.07003987630208333
+ },
+ "T3_clip_True": {
+  "max_abs": 1.0,
+  "frac_outside": 0.0
+ },
+ "T3_clip": {
+  "clipped": {
+   "max_abs": 1.0,
+   "frac_outside": 0.0
+  },
+  "base": {
+   "max_abs": 3.084207057952881,
+   "frac_outside": 0.07003987630208333
+  },
+  "result": "PASS"
+ }
+}
