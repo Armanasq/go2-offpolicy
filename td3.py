@@ -288,8 +288,9 @@ def main():
     buf = buffer_init(cfg['num_envs'], cfg['buffer_per_env'], lr.n_obs, lr.n_cobs, lr.n_act)
     nst = dict(o=norm_init(lr.n_obs), co=norm_init(lr.n_cobs))
     sig = jax.random.uniform(k_sig, (cfg['num_envs'], 1), minval=cfg['std_min'], maxval=cfg['std_max'])
-    carry = (st, buf, jnp.zeros((), jnp.int32), p, nst, sig, key)
-    nb = buffer_bytes(buf)
+    # every leaf its own buffer: q_targ starts equal to q, and info['next_obs'] / ['first_obs'] alias obs, which donation rejects
+    carry = jax.tree_util.tree_map(jnp.copy, (st, buf, jnp.zeros((), jnp.int32), p, nst, sig, key))
+    nb = buffer_bytes(buf); del st, buf, p
     print(f'buffer {nb / 2 ** 30:.3f} GiB = {cfg["num_envs"]} x {cfg["buffer_per_env"]} x '
           f'{nb / (cfg["num_envs"] * cfg["buffer_per_env"]):.1f} B', flush=True)
     eval_jit = jax.jit(lambda pa, ns, k: run_eval(lambda o, _: lr.actor.apply(pa, norm(ns, o, cfg['norm_eps'])), k))
@@ -327,6 +328,7 @@ def main():
             last_ck = checkpoint(carry, m)
             if last_ck >= a.cap_s:
                 break
+    log.close()
     print(f'done: {it} iterations, {it * cfg["num_envs"] / 1e6:.2f} M env steps, train {last_ck:.0f} s, eval {eval_s:.0f} s',
           flush=True)
 

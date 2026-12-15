@@ -1,0 +1,28 @@
+{
+ "S1_PPO_C_P2": {
+  "P2": 0.011955225858588329,
+  "falls": 0,
+  "want": "0.011955 +- 0.0006, 0 falls",
+  "result": "PASS"
+ },
+ "S4_export_matches_jax": {
+  "max_abs_err": 2.577074435433646e-06,
+  "result": "PASS"
+ },
+ "S2_untrained_actor_P2": {
+  "ckpt": "ckpt_0000000.npz",
+  "P2": 0.2805578965625856,
+  "falls": 0,
+  "want": "0.280 +- 0.01, 0 falls",
+  "result": "PASS"
+ },
+ "S7_checkpoints_scored": {
+  "n": 5,
+  "last": [
+   "ckpt_0000760.npz",
+   0.28337688696297014,
+   0
+  ],
+  "result": "PASS"
+ }
+}

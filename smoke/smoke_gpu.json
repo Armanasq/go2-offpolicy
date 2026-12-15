@@ -1,0 +1,27 @@
+{
+ "S5_projection": {
+  "max_abs_err": 6.1035156250222045e-06,
+  "result": "PASS"
+ },
+ "S6_buffer_bytes": {
+  "bytes": 556032,
+  "want": 556032,
+  "result": "PASS"
+ },
+ "S4_export_written": {
+  "act_abs_max": 0.9999985098838806,
+  "result": "PASS"
+ },
+ "S3_eval_reward_PPO_C_stochastic": {
+  "measured": 45.557212829589844,
+  "sd": 4.145665645599365,
+  "length": 995.53125,
+  "want": "45.6 +- 1.5",
+  "result": "PASS"
+ },
+ "S3_info_deterministic": {
+  "measured": 52.81719970703125,
+  "sd": 3.47952938079834,
+  "length": 1000.0
+ }
+}

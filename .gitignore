@@ -2,3 +2,4 @@ AGENTS.md
 __pycache__/
 runs/*/ckpt_*.pkl
 *.log.tmp
+runs/*/ckpt_*.npz
