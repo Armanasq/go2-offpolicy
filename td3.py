@@ -288,8 +288,10 @@ def main():
     buf = buffer_init(cfg['num_envs'], cfg['buffer_per_env'], lr.n_obs, lr.n_cobs, lr.n_act)
     nst = dict(o=norm_init(lr.n_obs), co=norm_init(lr.n_cobs))
     sig = jax.random.uniform(k_sig, (cfg['num_envs'], 1), minval=cfg['std_min'], maxval=cfg['std_max'])
-    # every leaf its own buffer: q_targ starts equal to q, and info['next_obs'] / ['first_obs'] alias obs, which donation rejects
-    carry = jax.tree_util.tree_map(jnp.copy, (st, buf, jnp.zeros((), jnp.int32), p, nst, sig, key))
+    # donation rejects aliased leaves: q_targ starts as q, and info['next_obs'] / ['first_obs'] alias obs. Copy only those; a
+    # copy of the whole carry doubled the 5.7 GB buffer at start-up and F1_s0 ran out of memory (tests/diag_oom.py)
+    cp = lambda t: jax.tree_util.tree_map(jnp.copy, t)  # noqa: E731
+    carry = (cp(st), buf, jnp.zeros((), jnp.int32), p | dict(q_targ=cp(p['q_targ'])), nst, sig, key)
     nb = buffer_bytes(buf); del st, buf, p
     print(f'buffer {nb / 2 ** 30:.3f} GiB = {cfg["num_envs"]} x {cfg["buffer_per_env"]} x '
           f'{nb / (cfg["num_envs"] * cfg["buffer_per_env"]):.1f} B', flush=True)

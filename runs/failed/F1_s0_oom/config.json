@@ -1,0 +1,71 @@
+{
+ "args": {
+  "name": "F1_s0",
+  "seed": 0,
+  "cap_s": 900.0,
+  "ckpt_s": 15.0,
+  "chunk": 8,
+  "cfg": "{}"
+ },
+ "cfg": {
+  "num_envs": 1024,
+  "buffer_per_env": 5120,
+  "batch": 32768,
+  "num_updates": 8,
+  "policy_frequency": 2,
+  "tau": 0.1,
+  "gamma": 0.97,
+  "std_min": 0.2,
+  "std_max": 0.8,
+  "policy_noise": 0.2,
+  "noise_clip": 0.5,
+  "num_atoms": 101,
+  "v_min": -10.0,
+  "v_max": 10.0,
+  "critic_hidden": 1024,
+  "actor_hidden": 512,
+  "init_scale": 0.01,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "learning_starts": 10,
+  "bf16": true,
+  "norm_eps": 0.01,
+  "episode_length": 1000
+ },
+ "env": {
+  "scales": {
+   "tracking_lin_vel": 1.0,
+   "tracking_ang_vel": 0.5,
+   "lin_vel_z": -0.5,
+   "ang_vel_xy": -0.05,
+   "orientation": -5.0,
+   "dof_pos_limits": -1.0,
+   "pose": 0.5,
+   "termination": -1.0,
+   "stand_still": -1.0,
+   "torques": -0.0002,
+   "action_rate": -0.01,
+   "energy": -0.0002,
+   "feet_clearance": -0.5,
+   "feet_height": -0.2,
+   "feet_slip": -0.1,
+   "feet_air_time": 0.1,
+   "tracking_lin_vel_fine": 1.0,
+   "tracking_ang_vel_fine": 0.5
+  },
+  "tracking_sigma_fine": 0.01,
+  "dr_friction": [
+   0.2,
+   1.2
+  ],
+  "dr_kick": [
+   1.5,
+   1.0,
+   3.0
+  ]
+ },
+ "jax": "0.12.1",
+ "devices": "[CudaDevice(id=0)]",
+ "cuda_visible": null,
+ "date_u": "2026-12-15T19:15:29Z"
+}

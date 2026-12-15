@@ -23,4 +23,5 @@ for job in "$@"; do
   echo "EXIT $?" >> runs/$name.log
   kill $smi
   echo "$(date) end $name $(tail -1 runs/$name.log)"
+  grep -q "^EXIT 0" runs/$name.log || { echo "$(date) $name failed, stopping the queue"; exit 1; }
 done
