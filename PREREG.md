@@ -100,3 +100,12 @@ I also report the mean of log(T_F1 / T_PPO) with SE, eval reward against wall-cl
 
 ### Optional secondary arm (EKF velocity error)
 Not registered. It will be registered here only if F1 or F2 is faster than PPO.
+
+## Amendment 1 (2026-12-15, before any smoke or training result was read)
+Implementation details found while writing `td3.py`, `eval_p2.py` and `smoke.py`:
+- Wall-clock starts after both environments are built, which is where go2-rl `train.py` sets its t0. Step 0 said "from process start". Building the environments takes seconds and happens before t0 in both methods
+- The observation normalisers are updated from the rollout observations only. FastTD3 also updates them from replay samples, which draw from the same data
+- Dense-layer biases start at zero. PyTorch draws them uniformly in ±1/sqrt(fan_in). Weights use PyTorch's default distribution
+- brax 0.14.2 PPO evaluates with a stochastic policy by default (`deterministic_eval=False`), so C's logged 45.6 is a stochastic evaluation. S3 therefore runs C stochastically. For the secondary eval-reward comparison, PPO checkpoints are re-evaluated deterministically after the timed runs with the same function that scores the off-policy agent, which evaluates its deterministic actor as FastTD3 does
+- S7's smoke run uses a 512-step buffer per environment. Its memory criterion, pro-rated from step 0's estimate, is a peak of at most 1.3 × (0.53 + 1 + 2) = 4.6 GiB
+- S5 adds a second hand-computed case: bootstrap 1, discount 0.97, all mass on the atom at 4.0, so the target 3.88 splits 0.6 / 0.4 between the atoms at 3.8 and 4.0
