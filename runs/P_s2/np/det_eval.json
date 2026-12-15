@@ -1,0 +1,278 @@
+{
+ "ckpt_00000000000.npz": {
+  "step": 0,
+  "eval_reward": 16.267406463623047,
+  "eval_reward_std": 9.332195281982422,
+  "eval_len": 817.78125
+ },
+ "ckpt_00002293760.npz": {
+  "step": 2293760,
+  "eval_reward": 17.86564064025879,
+  "eval_reward_std": 9.57878589630127,
+  "eval_len": 810.8671875
+ },
+ "ckpt_00004587520.npz": {
+  "step": 4587520,
+  "eval_reward": 17.835325241088867,
+  "eval_reward_std": 9.65781021118164,
+  "eval_len": 839.0390625
+ },
+ "ckpt_00006881280.npz": {
+  "step": 6881280,
+  "eval_reward": 20.421401977539062,
+  "eval_reward_std": 9.89841079711914,
+  "eval_len": 848.9609375
+ },
+ "ckpt_00009175040.npz": {
+  "step": 9175040,
+  "eval_reward": 24.020246505737305,
+  "eval_reward_std": 10.871198654174805,
+  "eval_len": 835.5390625
+ },
+ "ckpt_00011468800.npz": {
+  "step": 11468800,
+  "eval_reward": 23.331939697265625,
+  "eval_reward_std": 9.665054321289062,
+  "eval_len": 835.5078125
+ },
+ "ckpt_00013762560.npz": {
+  "step": 13762560,
+  "eval_reward": 22.942176818847656,
+  "eval_reward_std": 10.948662757873535,
+  "eval_len": 801.515625
+ },
+ "ckpt_00016056320.npz": {
+  "step": 16056320,
+  "eval_reward": 26.74312973022461,
+  "eval_reward_std": 9.806970596313477,
+  "eval_len": 893.0390625
+ },
+ "ckpt_00018350080.npz": {
+  "step": 18350080,
+  "eval_reward": 27.433815002441406,
+  "eval_reward_std": 9.039655685424805,
+  "eval_len": 919.4140625
+ },
+ "ckpt_00020643840.npz": {
+  "step": 20643840,
+  "eval_reward": 28.427936553955078,
+  "eval_reward_std": 9.19764518737793,
+  "eval_len": 939.4140625
+ },
+ "ckpt_00022937600.npz": {
+  "step": 22937600,
+  "eval_reward": 31.39618682861328,
+  "eval_reward_std": 9.064830780029297,
+  "eval_len": 962.7578125
+ },
+ "ckpt_00025231360.npz": {
+  "step": 25231360,
+  "eval_reward": 34.05719757080078,
+  "eval_reward_std": 9.261205673217773,
+  "eval_len": 973.5625
+ },
+ "ckpt_00027525120.npz": {
+  "step": 27525120,
+  "eval_reward": 37.24241638183594,
+  "eval_reward_std": 9.563216209411621,
+  "eval_len": 984.6796875
+ },
+ "ckpt_00029818880.npz": {
+  "step": 29818880,
+  "eval_reward": 40.1007080078125,
+  "eval_reward_std": 11.309562683105469,
+  "eval_len": 963.1953125
+ },
+ "ckpt_00032112640.npz": {
+  "step": 32112640,
+  "eval_reward": 41.47142028808594,
+  "eval_reward_std": 10.63577938079834,
+  "eval_len": 973.3671875
+ },
+ "ckpt_00034406400.npz": {
+  "step": 34406400,
+  "eval_reward": 44.56065368652344,
+  "eval_reward_std": 9.407371520996094,
+  "eval_len": 978.4921875
+ },
+ "ckpt_00036700160.npz": {
+  "step": 36700160,
+  "eval_reward": 46.67710494995117,
+  "eval_reward_std": 8.461809158325195,
+  "eval_len": 982.1953125
+ },
+ "ckpt_00038993920.npz": {
+  "step": 38993920,
+  "eval_reward": 47.48661804199219,
+  "eval_reward_std": 6.497988224029541,
+  "eval_len": 989.671875
+ },
+ "ckpt_00041287680.npz": {
+  "step": 41287680,
+  "eval_reward": 47.630226135253906,
+  "eval_reward_std": 5.331513404846191,
+  "eval_len": 995.234375
+ },
+ "ckpt_00043581440.npz": {
+  "step": 43581440,
+  "eval_reward": 47.96454620361328,
+  "eval_reward_std": 6.921546936035156,
+  "eval_len": 987.5078125
+ },
+ "ckpt_00045875200.npz": {
+  "step": 45875200,
+  "eval_reward": 49.541866302490234,
+  "eval_reward_std": 6.53741455078125,
+  "eval_len": 987.5546875
+ },
+ "ckpt_00048168960.npz": {
+  "step": 48168960,
+  "eval_reward": 49.18613052368164,
+  "eval_reward_std": 5.7581706047058105,
+  "eval_len": 994.984375
+ },
+ "ckpt_00050462720.npz": {
+  "step": 50462720,
+  "eval_reward": 49.76547622680664,
+  "eval_reward_std": 4.268472194671631,
+  "eval_len": 1000.0
+ },
+ "ckpt_00052756480.npz": {
+  "step": 52756480,
+  "eval_reward": 50.27369689941406,
+  "eval_reward_std": 4.796736240386963,
+  "eval_len": 1000.0
+ },
+ "ckpt_00055050240.npz": {
+  "step": 55050240,
+  "eval_reward": 50.43944549560547,
+  "eval_reward_std": 6.392668724060059,
+  "eval_len": 988.421875
+ },
+ "ckpt_00057344000.npz": {
+  "step": 57344000,
+  "eval_reward": 50.81739044189453,
+  "eval_reward_std": 3.7463719844818115,
+  "eval_len": 1000.0
+ },
+ "ckpt_00059637760.npz": {
+  "step": 59637760,
+  "eval_reward": 50.542991638183594,
+  "eval_reward_std": 4.116046905517578,
+  "eval_len": 1000.0
+ },
+ "ckpt_00061931520.npz": {
+  "step": 61931520,
+  "eval_reward": 50.63294982910156,
+  "eval_reward_std": 4.0386457443237305,
+  "eval_len": 999.7578125
+ },
+ "ckpt_00064225280.npz": {
+  "step": 64225280,
+  "eval_reward": 51.469417572021484,
+  "eval_reward_std": 3.3509790897369385,
+  "eval_len": 1000.0
+ },
+ "ckpt_00066519040.npz": {
+  "step": 66519040,
+  "eval_reward": 50.955116271972656,
+  "eval_reward_std": 4.109982013702393,
+  "eval_len": 1000.0
+ },
+ "ckpt_00068812800.npz": {
+  "step": 68812800,
+  "eval_reward": 51.160037994384766,
+  "eval_reward_std": 3.7155532836914062,
+  "eval_len": 996.8203125
+ },
+ "ckpt_00071106560.npz": {
+  "step": 71106560,
+  "eval_reward": 51.698822021484375,
+  "eval_reward_std": 3.631049156188965,
+  "eval_len": 1000.0
+ },
+ "ckpt_00073400320.npz": {
+  "step": 73400320,
+  "eval_reward": 51.276947021484375,
+  "eval_reward_std": 4.1396684646606445,
+  "eval_len": 1000.0
+ },
+ "ckpt_00075694080.npz": {
+  "step": 75694080,
+  "eval_reward": 51.45838165283203,
+  "eval_reward_std": 3.8510541915893555,
+  "eval_len": 1000.0
+ },
+ "ckpt_00077987840.npz": {
+  "step": 77987840,
+  "eval_reward": 51.100738525390625,
+  "eval_reward_std": 4.2488322257995605,
+  "eval_len": 1000.0
+ },
+ "ckpt_00080281600.npz": {
+  "step": 80281600,
+  "eval_reward": 51.11785888671875,
+  "eval_reward_std": 3.8171279430389404,
+  "eval_len": 1000.0
+ },
+ "ckpt_00082575360.npz": {
+  "step": 82575360,
+  "eval_reward": 50.59736633300781,
+  "eval_reward_std": 5.195887088775635,
+  "eval_len": 989.4140625
+ },
+ "ckpt_00084869120.npz": {
+  "step": 84869120,
+  "eval_reward": 50.73072814941406,
+  "eval_reward_std": 3.91986083984375,
+  "eval_len": 1000.0
+ },
+ "ckpt_00087162880.npz": {
+  "step": 87162880,
+  "eval_reward": 51.93889617919922,
+  "eval_reward_std": 3.483518362045288,
+  "eval_len": 1000.0
+ },
+ "ckpt_00089456640.npz": {
+  "step": 89456640,
+  "eval_reward": 51.33523941040039,
+  "eval_reward_std": 4.239346027374268,
+  "eval_len": 1000.0
+ },
+ "ckpt_00091750400.npz": {
+  "step": 91750400,
+  "eval_reward": 51.994178771972656,
+  "eval_reward_std": 3.4179325103759766,
+  "eval_len": 1000.0
+ },
+ "ckpt_00094044160.npz": {
+  "step": 94044160,
+  "eval_reward": 52.27598190307617,
+  "eval_reward_std": 3.4081664085388184,
+  "eval_len": 1000.0
+ },
+ "ckpt_00096337920.npz": {
+  "step": 96337920,
+  "eval_reward": 51.995723724365234,
+  "eval_reward_std": 3.765962600708008,
+  "eval_len": 999.4375
+ },
+ "ckpt_00098631680.npz": {
+  "step": 98631680,
+  "eval_reward": 52.47621154785156,
+  "eval_reward_std": 3.6362621784210205,
+  "eval_len": 1000.0
+ },
+ "ckpt_00100925440.npz": {
+  "step": 100925440,
+  "eval_reward": 52.09016418457031,
+  "eval_reward_std": 4.25980806350708,
+  "eval_len": 1000.0
+ },
+ "ckpt_00103219200.npz": {
+  "step": 103219200,
+  "eval_reward": 52.063880920410156,
+  "eval_reward_std": 3.518158197402954,
+  "eval_len": 996.9140625
+ }
+}

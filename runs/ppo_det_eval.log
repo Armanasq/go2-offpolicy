@@ -1,0 +1,190 @@
+W1216 00:44:12.970481  321888 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 00:44:12.970540  321888 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 Laptop GPU" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     ~/.cache/warp/1.20.1
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 0.50 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 0180963 load on device 'cuda:0' took 0.95 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 e70196f load on device 'cuda:0' took 0.47 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 02489fd load on device 'cuda:0' took 0.69 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_651fd855 651fd85 load on device 'cuda:0' took 4.66 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4a33fc68 4a33fc6 load on device 'cuda:0' took 0.80 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_de18f281 de18f28 load on device 'cuda:0' took 0.95 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_f56c487c f56c487 load on device 'cuda:0' took 1.01 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _friction_dof__locals__kernel_e84bd0eb e84bd0e load on device 'cuda:0' took 0.60 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b34363ec b34363e load on device 'cuda:0' took 0.54 ms  (cached)
+Module _efc_contact_init__locals__kernel_bd0acf0f bd0acf0 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_478b07c2 54ad3c0 load on device 'cuda:0' took 0.56 ms  (cached)
+Module _efc_contact_update__locals__kernel_c55ef6b6 c55ef6b load on device 'cuda:0' took 0.48 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 0.47 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 0.44 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 0.46 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 0.52 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward c6a6086 load on device 'cuda:0' took 1.29 ms  (cached)
+Module _comvel_branch__locals__kernel_6dd7a07b 6dd7a07 load on device 'cuda:0' took 0.43 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 9fc1fe0 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.47 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 1.67 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 1.28 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 1.31 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_fe00ac92 0e61495 load on device 'cuda:0' took 0.79 ms  (cached)
+Module _solve_init_dof__locals__kernel_97dec1c4 97dec1c load on device 'cuda:0' took 1.18 ms  (cached)
+Module _inertia_scale__locals__kernel_df223018 df22301 load on device 'cuda:0' took 1.31 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver 8da1eba load on device 'cuda:0' took 0.81 ms  (cached)
+Module _mul_jac_vec_kernel__locals__kernel_7f9a436f 7f9a436 load on device 'cuda:0' took 0.61 ms  (cached)
+Module mul_m_kernel__locals___mul_m_743d2078 743d207 load on device 'cuda:0' took 1.60 ms  (cached)
+Module _update_constraint_efc__locals__kernel_f88fb519 f88fb51 load on device 'cuda:0' took 1.46 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_b9b7c3d5 b9b7c3d load on device 'cuda:0' took 1.21 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_902b3c52 902b3c5 load on device 'cuda:0' took 1.43 ms  (cached)
+Module _update_gradient_grad__locals__kernel_90c32388 90c3238 load on device 'cuda:0' took 1.63 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_225a8d88 956197b load on device 'cuda:0' took 2.19 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_2f87a421 eae6c2d load on device 'cuda:0' took 1.22 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_3bf60656 6617dad load on device 'cuda:0' took 1.24 ms  (cached)
+Module _solve_done__locals__kernel_6032df01 6032df0 load on device 'cuda:0' took 0.71 ms  (cached)
+Module _compute_damping_deriv__locals__kernel_8016f5e4 8016f5e load on device 'cuda:0' took 1.73 ms  (cached)
+Module _euler_damp_qfrc__locals__kernel_31afc350 31afc35 load on device 'cuda:0' took 1.45 ms  (cached)
+Module _next_velocity__locals__kernel_6adea783 6adea78 load on device 'cuda:0' took 1.25 ms  (cached)
+Module _next_position__locals__kernel_cfe076c2 cfe076c load on device 'cuda:0' took 0.61 ms  (cached)
+P_s0 ckpt_00000000000.npz 16.55 829.8
+P_s0 ckpt_00002293760.npz 17.6 809.3
+P_s0 ckpt_00004587520.npz 15.91 773.6
+P_s0 ckpt_00006881280.npz 20.06 785.0
+P_s0 ckpt_00009175040.npz 23.26 797.9
+P_s0 ckpt_00011468800.npz 24.95 880.4
+P_s0 ckpt_00013762560.npz 27.03 911.9
+P_s0 ckpt_00016056320.npz 30.08 975.7
+P_s0 ckpt_00018350080.npz 30.3 994.5
+P_s0 ckpt_00020643840.npz 31.26 993.4
+P_s0 ckpt_00022937600.npz 33.79 984.3
+P_s0 ckpt_00025231360.npz 36.51 986.1
+P_s0 ckpt_00027525120.npz 39.21 1000.0
+P_s0 ckpt_00029818880.npz 42.08 986.6
+P_s0 ckpt_00032112640.npz 43.37 989.5
+P_s0 ckpt_00034406400.npz 45.96 990.1
+P_s0 ckpt_00036700160.npz 47.55 980.2
+P_s0 ckpt_00038993920.npz 48.42 993.5
+P_s0 ckpt_00041287680.npz 48.8 1000.0
+P_s0 ckpt_00043581440.npz 48.82 994.0
+P_s0 ckpt_00045875200.npz 50.39 995.3
+P_s0 ckpt_00048168960.npz 49.94 994.0
+P_s0 ckpt_00050462720.npz 50.43 1000.0
+P_s0 ckpt_00052756480.npz 50.72 996.5
+P_s0 ckpt_00055050240.npz 51.22 1000.0
+P_s0 ckpt_00057344000.npz 50.87 989.9
+P_s0 ckpt_00059637760.npz 50.75 1000.0
+P_s0 ckpt_00061931520.npz 50.79 992.9
+P_s0 ckpt_00064225280.npz 51.49 995.5
+P_s0 ckpt_00066519040.npz 51.37 1000.0
+P_s0 ckpt_00068812800.npz 51.46 995.8
+P_s0 ckpt_00071106560.npz 51.77 998.3
+P_s0 ckpt_00073400320.npz 51.22 1000.0
+P_s0 ckpt_00075694080.npz 51.61 1000.0
+P_s0 ckpt_00077987840.npz 51.26 1000.0
+P_s0 ckpt_00080281600.npz 51.35 1000.0
+P_s0 ckpt_00082575360.npz 51.11 993.2
+P_s0 ckpt_00084869120.npz 50.55 990.6
+P_s0 ckpt_00087162880.npz 51.69 993.8
+P_s0 ckpt_00089456640.npz 51.56 996.8
+P_s0 ckpt_00091750400.npz 51.94 993.8
+P_s0 ckpt_00094044160.npz 52.54 1000.0
+P_s0 ckpt_00096337920.npz 52.29 1000.0
+P_s0 ckpt_00098631680.npz 52.55 993.7
+P_s0 ckpt_00100925440.npz 52.55 1000.0
+P_s0 ckpt_00103219200.npz 52.15 995.9
+P_s1 ckpt_00000000000.npz 14.49 759.3
+P_s1 ckpt_00002293760.npz 15.6 699.4
+P_s1 ckpt_00004587520.npz 15.96 772.6
+P_s1 ckpt_00006881280.npz 17.18 756.5
+P_s1 ckpt_00009175040.npz 20.97 757.0
+P_s1 ckpt_00011468800.npz 21.75 808.3
+P_s1 ckpt_00013762560.npz 23.0 804.8
+P_s1 ckpt_00016056320.npz 27.25 916.0
+P_s1 ckpt_00018350080.npz 29.01 978.3
+P_s1 ckpt_00020643840.npz 29.5 957.2
+P_s1 ckpt_00022937600.npz 32.06 970.6
+P_s1 ckpt_00025231360.npz 35.64 991.5
+P_s1 ckpt_00027525120.npz 37.88 992.2
+P_s1 ckpt_00029818880.npz 41.03 979.8
+P_s1 ckpt_00032112640.npz 43.38 994.4
+P_s1 ckpt_00034406400.npz 46.23 998.5
+P_s1 ckpt_00036700160.npz 47.45 992.4
+P_s1 ckpt_00038993920.npz 47.49 978.6
+P_s1 ckpt_00041287680.npz 48.19 990.1
+P_s1 ckpt_00043581440.npz 48.49 988.8
+P_s1 ckpt_00045875200.npz 50.62 998.4
+P_s1 ckpt_00048168960.npz 49.86 994.1
+P_s1 ckpt_00050462720.npz 50.27 995.4
+P_s1 ckpt_00052756480.npz 50.8 998.0
+P_s1 ckpt_00055050240.npz 51.35 1000.0
+P_s1 ckpt_00057344000.npz 50.87 1000.0
+P_s1 ckpt_00059637760.npz 50.63 993.5
+P_s1 ckpt_00061931520.npz 50.72 993.3
+P_s1 ckpt_00064225280.npz 51.05 987.7
+P_s1 ckpt_00066519040.npz 51.2 1000.0
+P_s1 ckpt_00068812800.npz 51.45 994.6
+P_s1 ckpt_00071106560.npz 51.04 982.0
+P_s1 ckpt_00073400320.npz 51.4 1000.0
+P_s1 ckpt_00075694080.npz 51.77 1000.0
+P_s1 ckpt_00077987840.npz 51.29 998.5
+P_s1 ckpt_00080281600.npz 51.26 994.1
+P_s1 ckpt_00082575360.npz 51.22 1000.0
+P_s1 ckpt_00084869120.npz 51.19 1000.0
+P_s1 ckpt_00087162880.npz 51.79 997.9
+P_s1 ckpt_00089456640.npz 51.47 1000.0
+P_s1 ckpt_00091750400.npz 52.12 1000.0
+P_s1 ckpt_00094044160.npz 52.37 1000.0
+P_s1 ckpt_00096337920.npz 52.22 1000.0
+P_s1 ckpt_00098631680.npz 52.67 997.9
+P_s1 ckpt_00100925440.npz 52.41 998.6
+P_s1 ckpt_00103219200.npz 52.45 1000.0
+P_s2 ckpt_00000000000.npz 16.27 817.8
+P_s2 ckpt_00002293760.npz 17.87 810.9
+P_s2 ckpt_00004587520.npz 17.84 839.0
+P_s2 ckpt_00006881280.npz 20.42 849.0
+P_s2 ckpt_00009175040.npz 24.02 835.5
+P_s2 ckpt_00011468800.npz 23.33 835.5
+P_s2 ckpt_00013762560.npz 22.94 801.5
+P_s2 ckpt_00016056320.npz 26.74 893.0
+P_s2 ckpt_00018350080.npz 27.43 919.4
+P_s2 ckpt_00020643840.npz 28.43 939.4
+P_s2 ckpt_00022937600.npz 31.4 962.8
+P_s2 ckpt_00025231360.npz 34.06 973.6
+P_s2 ckpt_00027525120.npz 37.24 984.7
+P_s2 ckpt_00029818880.npz 40.1 963.2
+P_s2 ckpt_00032112640.npz 41.47 973.4
+P_s2 ckpt_00034406400.npz 44.56 978.5
+P_s2 ckpt_00036700160.npz 46.68 982.2
+P_s2 ckpt_00038993920.npz 47.49 989.7
+P_s2 ckpt_00041287680.npz 47.63 995.2
+P_s2 ckpt_00043581440.npz 47.96 987.5
+P_s2 ckpt_00045875200.npz 49.54 987.6
+P_s2 ckpt_00048168960.npz 49.19 995.0
+P_s2 ckpt_00050462720.npz 49.77 1000.0
+P_s2 ckpt_00052756480.npz 50.27 1000.0
+P_s2 ckpt_00055050240.npz 50.44 988.4
+P_s2 ckpt_00057344000.npz 50.82 1000.0
+P_s2 ckpt_00059637760.npz 50.54 1000.0
+P_s2 ckpt_00061931520.npz 50.63 999.8
+P_s2 ckpt_00064225280.npz 51.47 1000.0
+P_s2 ckpt_00066519040.npz 50.96 1000.0
+P_s2 ckpt_00068812800.npz 51.16 996.8
+P_s2 ckpt_00071106560.npz 51.7 1000.0
+P_s2 ckpt_00073400320.npz 51.28 1000.0
+P_s2 ckpt_00075694080.npz 51.46 1000.0
+P_s2 ckpt_00077987840.npz 51.1 1000.0
+P_s2 ckpt_00080281600.npz 51.12 1000.0
+P_s2 ckpt_00082575360.npz 50.6 989.4
+P_s2 ckpt_00084869120.npz 50.73 1000.0
+P_s2 ckpt_00087162880.npz 51.94 1000.0
+P_s2 ckpt_00089456640.npz 51.34 1000.0
+P_s2 ckpt_00091750400.npz 51.99 1000.0
+P_s2 ckpt_00094044160.npz 52.28 1000.0
+P_s2 ckpt_00096337920.npz 52.0 999.4
+P_s2 ckpt_00098631680.npz 52.48 1000.0
+P_s2 ckpt_00100925440.npz 52.09 1000.0
+P_s2 ckpt_00103219200.npz 52.06 996.9

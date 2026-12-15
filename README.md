@@ -1,20 +1,20 @@
 # go2-offpolicy
 
-A timed comparison of an off-policy learner (FastTD3, re-implemented in JAX) against brax PPO on the Unitree Go2 joystick task of go2-rl-locomotion, on one laptop GPU (RTX 4090 Laptop, 16 GiB). The question, the target, the minimum detectable effect, the budget and the kill conditions were fixed in `PREREG.md` before any code ran. The study is in progress: the status below is updated as runs finish, and `runs/F1_note.md` records the first verdict.
+A timed comparison of an off-policy learner (FastTD3, re-implemented in JAX) against brax PPO on the Unitree Go2 joystick task of go2-rl-locomotion, on one laptop GPU (RTX 4090 Laptop, 16 GiB). The question, the target, the minimum detectable effect, the budget and the kill conditions were fixed in `PREREG.md` before any code ran. The study is finished. The answer is no: on this GPU neither FastTD3 configuration reached the tracking target faster than PPO.
 
 The deciding measurement is training wall-clock until a policy tracks module 16's 10 fixed commands with P2 ≤ 0.015 m/s and no falls at two consecutive checkpoints. P2 comes from go2-nav-sim's CPU MuJoCo harness, the same code that scored PPO run C on server A.
 
 ## Status
 
-Arm F1 (FastTD3) is finished. Under the registered rule (kill condition K1) it is **not faster than PPO**: neither seed reached the target within the 900 s cap, so seed 2 was not run. Numbers from `runs/F1_note.md` and `results/summary.json`:
+Both registered arms are finished, and both are not faster than PPO under the registered rule. Numbers from `results/summary.json`:
 
-| Run | Time to target | Env steps | P2 at last checkpoint (m/s) | Best checkpoint P2 (m/s) | Falls |
-|---|---|---|---|---|---|
-| F1 seed 0 | not reached in 900 s | 7.23 M | 0.0165 | 0.0132 | 0 |
-| F1 seed 1 | not reached in 900 s | 7.2 M | 0.0162 | 0.0152 | 0 |
-| PPO seeds 0, 1, 2 | 238, 300, 274 s | 34-44 M at the target | 0.0138, 0.0119, 0.0113 at 655 s | 0.0063, 0.0055, 0.0053 | 0 |
+| Run | Time to target (training s) | Env steps at cap | P2 at 900 s (m/s) | Median P2, 600-900 s | Best checkpoint P2 | Falls |
+|---|---|---|---|---|---|---|
+| F1 seeds 0, 1 (FastTD3 Go1 settings) | not reached in 900 s | 7.2 M | 0.0165, 0.0162 | 0.0233, 0.0190 | 0.0132, 0.0152 | 0 |
+| F2 seeds 0, 1, 2 (2 updates per step) | not reached, 596, not reached | 22.3 M | 0.0146, 0.0186, 0.0188 | 0.0171, 0.0171, 0.0187 | 0.0136, 0.0083, 0.0140 | 0 |
+| PPO seeds 0, 1, 2 (run C's recipe) | 238, 300, 274 | 34-44 M at the target | 0.0083, 0.0095, 0.0087 (median from 600 s) | | 0.0063, 0.0055, 0.0053 | 0 |
 
-F1 brings P2 to about 0.017-0.02 m/s within 330-400 s, about 1.5 times PPO's time to target, then stays between 0.015 and 0.031 m/s until the cap. Its deterministic in-loop reward at the cap (51.0, 51.7) is not comparable with brax's stochastic reward for PPO (44-45) until the PPO checkpoints are re-evaluated deterministically with `ppo_det_eval.py`. Arm F2 is running.
+F1 met kill condition K1, so its seed 2 was not run. Both off-policy arms bring P2 to about 0.02 m/s within 330-375 s and then plateau at 0.017-0.023 m/s, about twice PPO's plateau of 0.008-0.0095 m/s. On the deterministic in-loop reward, PPO reaches 45 after 238-260 s, F2 after 347-390 s and F1 after 437-469 s. F2 ends marginally above PPO (53.1-53.4 against 52.5-52.7) while still tracking the fixed commands about twice as coarsely. `runs/F1_note.md` has the F1 verdict.
 
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
