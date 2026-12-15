@@ -28,6 +28,8 @@ Step 1 (registered in `PREREG.md` before it ran) asked why the plateau is twice 
 
 A re-run of F2 seed 0 on server B landed within 0.0006 of the original. `results/step1.json` has the numbers and `REPORT.md` the details.
 
+Step 2 (registered before it ran, evaluation only) asked whether the reward itself prefers the slower gait. It does not. Each off-policy policy, shown its command scaled by 1.02-1.04, nearly removes its speed bias and earns 0.05-0.095 more reward per 5 s window against the true command (11-25 SE, all 5 policies); overshooting loses reward again. The optimiser stops short of the reward's optimum, by about 0.3-0.6 % of the reward. `results/step2.json` has every scale.
+
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
 - `ppo_baseline.py` runs go2-rl `train.py` unchanged (run C's recipe) and writes here
@@ -35,6 +37,7 @@ A re-run of F2 seed 0 on server B landed within 0.0006 of the original. `results
 - `ppo_det_eval.py` re-evaluates PPO checkpoints with `td3.py`'s deterministic evaluation, for the secondary reward curves
 - `analyse.py` computes time-to-target and applies the registered decision rule
 - `d1_decompose.py` splits P2 into along-command, cross-command and yaw error, `run_step1.sh` and `score_step1.sh` run and score step 1, and `step1_analyse.py` applies its rule
+- `probe_step2.py` is step 2's reward probe (`--smoke` runs its checks K1-K4)
 - `smoke.py`, `smoke.sh` are the smoke test (S1-S7 in `PREREG.md`), with outputs in `smoke/`
 - `run_queue.sh` runs the timed jobs one at a time and refuses to start if anything else is on the GPU
 - `runs/<name>/` holds `config.json`, `progress.jsonl` and `p2.json` per run. Checkpoints are not committed

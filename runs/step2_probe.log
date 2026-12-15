@@ -1,0 +1,130 @@
+W1216 03:21:34.403294  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:21:34.403410  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 Laptop GPU" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     ~/.cache/warp/1.20.1
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 0.67 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 0180963 load on device 'cuda:0' took 1.45 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 e70196f load on device 'cuda:0' took 0.36 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 02489fd load on device 'cuda:0' took 0.33 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_651fd855 651fd85 load on device 'cuda:0' took 4.80 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4a33fc68 4a33fc6 load on device 'cuda:0' took 0.70 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_de18f281 de18f28 load on device 'cuda:0' took 1.06 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_f56c487c f56c487 load on device 'cuda:0' took 0.55 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.37 ms  (cached)
+Module _friction_dof__locals__kernel_e84bd0eb e84bd0e load on device 'cuda:0' took 0.60 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b34363ec b34363e load on device 'cuda:0' took 0.48 ms  (cached)
+Module _efc_contact_init__locals__kernel_bd0acf0f bd0acf0 load on device 'cuda:0' took 0.43 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_478b07c2 54ad3c0 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _efc_contact_update__locals__kernel_c55ef6b6 c55ef6b load on device 'cuda:0' took 0.34 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 0.35 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 0.36 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 0.35 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 0.49 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward c6a6086 load on device 'cuda:0' took 1.02 ms  (cached)
+Module _comvel_branch__locals__kernel_6dd7a07b 6dd7a07 load on device 'cuda:0' took 0.39 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 9fc1fe0 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.48 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 0.49 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.36 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 0.35 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_fe00ac92 0e61495 load on device 'cuda:0' took 0.67 ms  (cached)
+Module _solve_init_dof__locals__kernel_97dec1c4 97dec1c load on device 'cuda:0' took 0.46 ms  (cached)
+Module _inertia_scale__locals__kernel_df223018 df22301 load on device 'cuda:0' took 0.38 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver 8da1eba load on device 'cuda:0' took 0.48 ms  (cached)
+Module _mul_jac_vec_kernel__locals__kernel_7f9a436f 7f9a436 load on device 'cuda:0' took 0.34 ms  (cached)
+Module mul_m_kernel__locals___mul_m_743d2078 743d207 load on device 'cuda:0' took 0.34 ms  (cached)
+Module _update_constraint_efc__locals__kernel_f88fb519 f88fb51 load on device 'cuda:0' took 0.37 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_b9b7c3d5 b9b7c3d load on device 'cuda:0' took 0.32 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_902b3c52 902b3c5 load on device 'cuda:0' took 0.32 ms  (cached)
+Module _update_gradient_grad__locals__kernel_90c32388 90c3238 load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_225a8d88 956197b load on device 'cuda:0' took 0.72 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_2f87a421 eae6c2d load on device 'cuda:0' took 0.78 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_3bf60656 6617dad load on device 'cuda:0' took 0.62 ms  (cached)
+Module _solve_done__locals__kernel_6032df01 6032df0 load on device 'cuda:0' took 0.60 ms  (cached)
+Module _compute_damping_deriv__locals__kernel_8016f5e4 8016f5e load on device 'cuda:0' took 0.41 ms  (cached)
+Module _euler_damp_qfrc__locals__kernel_31afc350 31afc35 load on device 'cuda:0' took 0.31 ms  (cached)
+Module _next_velocity__locals__kernel_6adea783 6adea78 load on device 'cuda:0' took 0.36 ms  (cached)
+Module _next_position__locals__kernel_cfe076c2 cfe076c load on device 'cuda:0' took 0.41 ms  (cached)
+P_s0 s=1.00 R 15.2938 D +0.0000 SE 0.0000 e_par +0.0032 turn_short +0.0023 falls 0
+P_s0 s=1.02 R 15.2271 D -0.0667 SE 0.0027 e_par +0.0113 turn_short -0.0142 falls 0
+P_s0 s=1.04 R 15.0983 D -0.1955 SE 0.0037 e_par +0.0195 turn_short -0.0319 falls 0
+P_s0 s=1.06 R 14.9157 D -0.3781 SE 0.0045 e_par +0.0276 turn_short -0.0506 falls 0
+P_s0 s=1.08 R 14.6912 D -0.6026 SE 0.0047 e_par +0.0359 turn_short -0.0661 falls 0
+P_s0 s=1.10 R 14.4354 D -0.8584 SE 0.0061 e_par +0.0439 turn_short -0.0832 falls 0
+P_s0 s=1.15 R 13.7529 D -1.5410 SE 0.0062 e_par +0.0643 turn_short -0.1262 falls 0
+P_s0 s=1.20 R 13.0835 D -2.2103 SE 0.0066 e_par +0.0847 turn_short -0.1685 falls 0
+W1216 03:22:07.500531  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:22:07.500603  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+P_s1 s=1.00 R 15.3710 D +0.0000 SE 0.0000 e_par -0.0103 turn_short +0.0023 falls 0
+P_s1 s=1.02 R 15.3929 D +0.0219 SE 0.0029 e_par -0.0023 turn_short -0.0147 falls 0
+P_s1 s=1.04 R 15.3463 D -0.0247 SE 0.0044 e_par +0.0060 turn_short -0.0319 falls 0
+P_s1 s=1.06 R 15.2363 D -0.1347 SE 0.0050 e_par +0.0137 turn_short -0.0491 falls 0
+P_s1 s=1.08 R 15.0743 D -0.2967 SE 0.0063 e_par +0.0217 turn_short -0.0669 falls 0
+P_s1 s=1.10 R 14.8554 D -0.5156 SE 0.0068 e_par +0.0296 turn_short -0.0830 falls 0
+P_s1 s=1.15 R 14.2010 D -1.1700 SE 0.0079 e_par +0.0502 turn_short -0.1269 falls 0
+P_s1 s=1.20 R 13.5136 D -1.8574 SE 0.0082 e_par +0.0701 turn_short -0.1697 falls 0
+W1216 03:22:40.460795  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:22:40.460881  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+P_s2 s=1.00 R 15.1627 D +0.0000 SE 0.0000 e_par -0.0018 turn_short +0.0168 falls 0
+P_s2 s=1.02 R 15.1409 D -0.0218 SE 0.0035 e_par +0.0066 turn_short -0.0009 falls 0
+P_s2 s=1.04 R 15.0538 D -0.1088 SE 0.0048 e_par +0.0144 turn_short -0.0190 falls 0
+P_s2 s=1.06 R 14.9101 D -0.2526 SE 0.0041 e_par +0.0226 turn_short -0.0363 falls 0
+P_s2 s=1.08 R 14.7161 D -0.4466 SE 0.0051 e_par +0.0309 turn_short -0.0533 falls 0
+P_s2 s=1.10 R 14.4939 D -0.6687 SE 0.0063 e_par +0.0384 turn_short -0.0714 falls 0
+P_s2 s=1.15 R 13.8509 D -1.3118 SE 0.0062 e_par +0.0591 turn_short -0.1142 falls 0
+P_s2 s=1.20 R 13.1861 D -1.9766 SE 0.0067 e_par +0.0795 turn_short -0.1564 falls 0
+W1216 03:23:12.774203  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:23:12.774293  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+F1_s0 s=1.00 R 15.0832 D +0.0000 SE 0.0000 e_par -0.0164 turn_short +0.0946 falls 0
+F1_s0 s=1.02 R 15.1582 D +0.0750 SE 0.0046 e_par -0.0086 turn_short +0.0766 falls 0
+F1_s0 s=1.04 R 15.1760 D +0.0928 SE 0.0055 e_par +0.0001 turn_short +0.0616 falls 0
+F1_s0 s=1.06 R 15.1451 D +0.0619 SE 0.0058 e_par +0.0082 turn_short +0.0430 falls 0
+F1_s0 s=1.08 R 15.0555 D -0.0277 SE 0.0080 e_par +0.0163 turn_short +0.0258 falls 0
+F1_s0 s=1.10 R 14.9233 D -0.1599 SE 0.0077 e_par +0.0246 turn_short +0.0101 falls 0
+F1_s0 s=1.15 R 14.4399 D -0.6433 SE 0.0093 e_par +0.0449 turn_short -0.0323 falls 0
+F1_s0 s=1.20 R 13.8448 D -1.2384 SE 0.0096 e_par +0.0657 turn_short -0.0731 falls 0
+W1216 03:23:45.511415  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:23:45.511491  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+F1_s1 s=1.00 R 15.1185 D +0.0000 SE 0.0000 e_par -0.0138 turn_short +0.0722 falls 0
+F1_s1 s=1.02 R 15.1684 D +0.0499 SE 0.0044 e_par -0.0053 turn_short +0.0542 falls 0
+F1_s1 s=1.04 R 15.1640 D +0.0454 SE 0.0054 e_par +0.0030 turn_short +0.0360 falls 0
+F1_s1 s=1.06 R 15.1077 D -0.0108 SE 0.0062 e_par +0.0106 turn_short +0.0180 falls 0
+F1_s1 s=1.08 R 14.9889 D -0.1297 SE 0.0063 e_par +0.0192 turn_short +0.0002 falls 0
+F1_s1 s=1.10 R 14.8269 D -0.2916 SE 0.0071 e_par +0.0274 turn_short -0.0157 falls 0
+F1_s1 s=1.15 R 14.3063 D -0.8122 SE 0.0087 e_par +0.0478 turn_short -0.0596 falls 0
+F1_s1 s=1.20 R 13.7115 D -1.4070 SE 0.0091 e_par +0.0685 turn_short -0.1024 falls 0
+W1216 03:24:17.930191  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:24:17.930254  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+F2_s0 s=1.00 R 15.4925 D +0.0000 SE 0.0000 e_par -0.0132 turn_short +0.0649 falls 0
+F2_s0 s=1.02 R 15.5659 D +0.0734 SE 0.0029 e_par -0.0051 turn_short +0.0466 falls 0
+F2_s0 s=1.04 R 15.5617 D +0.0692 SE 0.0038 e_par +0.0030 turn_short +0.0295 falls 0
+F2_s0 s=1.06 R 15.5005 D +0.0080 SE 0.0044 e_par +0.0112 turn_short +0.0117 falls 0
+F2_s0 s=1.08 R 15.3831 D -0.1094 SE 0.0046 e_par +0.0192 turn_short -0.0046 falls 0
+F2_s0 s=1.10 R 15.2177 D -0.2748 SE 0.0061 e_par +0.0270 turn_short -0.0226 falls 0
+F2_s0 s=1.15 R 14.6418 D -0.8507 SE 0.0064 e_par +0.0473 turn_short -0.0630 falls 0
+F2_s0 s=1.20 R 13.9633 D -1.5292 SE 0.0068 e_par +0.0678 turn_short -0.1068 falls 0
+W1216 03:24:49.208729  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:24:49.208835  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+F2_s1 s=1.00 R 15.4190 D +0.0000 SE 0.0000 e_par -0.0150 turn_short +0.0587 falls 0
+F2_s1 s=1.02 R 15.5001 D +0.0810 SE 0.0044 e_par -0.0067 turn_short +0.0419 falls 0
+F2_s1 s=1.04 R 15.5144 D +0.0954 SE 0.0047 e_par +0.0013 turn_short +0.0240 falls 0
+F2_s1 s=1.06 R 15.4585 D +0.0394 SE 0.0055 e_par +0.0097 turn_short +0.0053 falls 0
+F2_s1 s=1.08 R 15.3504 D -0.0687 SE 0.0056 e_par +0.0178 turn_short -0.0117 falls 0
+F2_s1 s=1.10 R 15.1841 D -0.2350 SE 0.0062 e_par +0.0258 turn_short -0.0299 falls 0
+F2_s1 s=1.15 R 14.6141 D -0.8049 SE 0.0079 e_par +0.0465 turn_short -0.0737 falls 0
+F2_s1 s=1.20 R 13.9498 D -1.4692 SE 0.0085 e_par +0.0669 turn_short -0.1170 falls 0
+W1216 03:25:20.769316  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.363 because aliased operand 658 shares instruction with operand 659
+W1216 03:25:20.769469  467071 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+F2_s2 s=1.00 R 15.4081 D +0.0000 SE 0.0000 e_par -0.0140 turn_short +0.0752 falls 0
+F2_s2 s=1.02 R 15.4855 D +0.0775 SE 0.0035 e_par -0.0063 turn_short +0.0580 falls 0
+F2_s2 s=1.04 R 15.5011 D +0.0930 SE 0.0049 e_par +0.0022 turn_short +0.0412 falls 0
+F2_s2 s=1.06 R 15.4506 D +0.0425 SE 0.0047 e_par +0.0102 turn_short +0.0245 falls 0
+F2_s2 s=1.08 R 15.3467 D -0.0613 SE 0.0054 e_par +0.0183 turn_short +0.0077 falls 0
+F2_s2 s=1.10 R 15.1873 D -0.2207 SE 0.0071 e_par +0.0260 turn_short -0.0079 falls 0
+F2_s2 s=1.15 R 14.6548 D -0.7533 SE 0.0073 e_par +0.0464 turn_short -0.0490 falls 0
+F2_s2 s=1.20 R 14.0263 D -1.3818 SE 0.0093 e_par +0.0666 turn_short -0.0936 falls 0

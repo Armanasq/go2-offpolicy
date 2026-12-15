@@ -135,3 +135,47 @@ The solver-warning counts test step 0's diagnosis on runs it did not see. Both c
 
 ### GPU time, step 1
 About 3.0 GPU-h of the 4 budgeted. The laptop GPU ran the smoke test and the four (a) and (b) runs, about 22 min each, 1.5 h. Server B GPU 0 ran T6, the control and the two (c) runs, about 30 min each, 1.5 h. That GPU was shared with another user's load at 85-100 % utilisation, so it ran about 15 iterations/s against the laptop's 24. No server A GPU was used.
+
+## Step 2: is the under-speed what the reward prefers? (2026-12-16)
+
+Registered as step 2 of `PREREG.md` (commit 3d84494) before any step 2 code ran. Evaluation only: `probe_step2.py` holds each of the 10 fixed P2 commands for 10 s in 32 environments of the training environment, shows the policy the command scaled by s, and sums the reward against the true command over the last 5 s. The comparison across s is paired environment by environment.
+
+### Errors in this step
+1. My forecast of the effect was 4-7 times too large. The hand calculation gave about 0.35 reward per 5 s window for removing the bias; the measured gain at the best scale is 0.05-0.095. Closing the speed gap with a scaled command closes only part of the turn gap (F2_s0's turn shortfall goes from 0.065 to 0.047 rad/s at s = 1.02, not to 0), and the cost terms rise with speed. The forecast was used only to set the answerability bar, and the measured SE (0.003-0.006) still resolves the measured effect at 11-25 SE
+
+### Smoke test (`probe_step2.py --smoke`)
+
+| Check | Criterion | Measured | Result |
+|---|---|---|---|
+| K1, hand value | fine linear tracking term = exp(−\|cmd − v\|²/0.01), velocity rotated into the body frame by hand, to 1e-4 | max difference 1.2e-7 (F2_s0 and P_s0) | PASS |
+| K2, independent simulator | moving-command along-command error at s = 1 within ±0.008 of the CPU value; F2_s0 negative | F2_s0 −0.0133 (CPU −0.0167), P_s0 +0.0031 (CPU +0.0089) | PASS |
+| K3, accounting | reward = max(0, dt × sum of scaled terms) to 1e-6 | max difference 1.9e-8 | PASS |
+| K4, answerability | SE of D_1.04 for F2_s0 ≤ 0.03 | 0.0040 | PASS |
+
+The only warnings were the XLA fusion note of step 0. No solver-limit warnings.
+
+### Result
+Reward difference D_s = R_s − R_1 at the scale where it is largest:
+
+| Policy | Best s | D at best s ± SE | Along-command error at s = 1 → best s (m/s) | Turn shortfall at s = 1 (rad/s) |
+|---|---|---|---|---|
+| F1_s0 | 1.04 | +0.093 ± 0.006 | −0.016 → +0.000 | 0.095 |
+| F1_s1 | 1.02 | +0.050 ± 0.004 | −0.014 → −0.005 | 0.072 |
+| F2_s0 | 1.02 | +0.073 ± 0.003 | −0.013 → −0.005 | 0.065 |
+| F2_s1 | 1.04 | +0.095 ± 0.005 | −0.015 → +0.001 | 0.059 |
+| F2_s2 | 1.04 | +0.093 ± 0.005 | −0.014 → +0.002 | 0.075 |
+| P_s0 | 1.00 | 0 | +0.003 | 0.002 |
+| P_s1 | 1.02 | +0.022 ± 0.003 | −0.010 → −0.002 | 0.002 |
+| P_s2 | 1.00 | 0 | −0.002 | 0.017 |
+
+All 5 off-policy policies gain reward, by 11-25 SE, from a command scale that removes most of their speed and turn shortfall, and lose it again once they overshoot (s ≥ 1.08). **Verdict L (5 of 5): the under-speed is not what the reward prefers. The optimiser stops short of the reward's optimum.** Across all 8 policies the reward peaks where the along-command error is near zero: PPO's two unbiased seeds peak at s = 1, and its one slow seed (P_s1, −0.010 m/s) also gains from s = 1.02. Every rollout stayed up (0 falls in 64 × 320 episodes). `results/step2.json` has every scale; `runs/step2_probe.log` the printed table.
+
+The gain is small against the total: 0.3-0.6 % of the 15.4 reward in the window. Descriptive, no rule: on these commands F2 earns more reward than PPO at s = 1 (15.41-15.49 against 15.16-15.37). It earns more fine linear tracking reward per step (+0.088; the per-step kernel rewards a steady velocity, while P2 scores the 2 s mean), more pose reward (+0.049), better foot clearance (+0.036) and less body rocking, and loses on fine yaw tracking (−0.059). So F2's gait is smoother step by step, and its mean speed is biased.
+
+### What step 2 does not show
+- Why the optimiser stops short. One reading, not tested: the bias costs 0.3-0.6 % of the reward, a small signal next to the critic's error and the exploration noise. Step 1's finer C51 support made no difference, and its clipping arm (−0.0029, below the MDE) is consistent with an exploration effect but does not show it
+- Whether scaling the command by about 1.03 at deployment would bring the off-policy P2 near PPO's. It probably would on these commands, but that is a calibration of one policy, not a fix of the learner, and it was not scored on the CPU harness
+- The probe moves each policy along one direction (a scaled command), so it shows that the reward rises toward zero bias; it does not locate the reward's optimum
+
+### GPU time, step 2
+Under 10 minutes on the laptop GPU, smoke test included (the smoke run compiled at 03:20 and the full run wrote its results at 03:25, local time). No server GPU was used.
