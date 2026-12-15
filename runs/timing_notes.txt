@@ -1,0 +1,1 @@
+2026-12-15 22:14:16 +0330 note: video rendering (1-2 CPU cores + light EGL on the laptop GPU, not a CUDA compute process) ran from about 21:58 to 22:45 local, overlapping P_s1 and probably P_s2; possible small timing confound, compare their sps with P_s0

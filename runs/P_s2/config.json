@@ -1,0 +1,120 @@
+{
+ "args": {
+  "name": "P_s2",
+  "num_timesteps": 103219200,
+  "num_envs": 8192,
+  "num_evals": 46,
+  "num_eval_envs": 128,
+  "seed": 2,
+  "env": "{\"scales\": {\"tracking_lin_vel\": 1.0, \"tracking_ang_vel\": 0.5, \"lin_vel_z\": -0.5, \"ang_vel_xy\": -0.05, \"orientation\": -5.0, \"dof_pos_limits\": -1.0, \"pose\": 0.5, \"termination\": -1.0, \"stand_still\": -1.0, \"torques\": -0.0002, \"action_rate\": -0.01, \"energy\": -0.0002, \"feet_clearance\": -0.5, \"feet_height\": -0.2, \"feet_slip\": -0.1, \"feet_air_time\": 0.1, \"tracking_lin_vel_fine\": 1.0, \"tracking_ang_vel_fine\": 0.5}, \"tracking_sigma_fine\": 0.01, \"dr_friction\": [0.2, 1.2], \"dr_kick\": [1.5, 1.0, 3.0]}",
+  "ppo": "{\"num_resets_per_eval\": 1}",
+  "graph_cache_max": 2,
+  "restore": null
+ },
+ "ppo": {
+  "unroll_length": 20,
+  "num_minibatches": 32,
+  "num_updates_per_batch": 4,
+  "discounting": 0.97,
+  "learning_rate": 0.0003,
+  "entropy_cost": 0.01,
+  "max_grad_norm": 1.0,
+  "normalize_observations": true,
+  "reward_scaling": 1.0,
+  "action_repeat": 1,
+  "num_resets_per_eval": 1
+ },
+ "net": {
+  "policy_hidden_layer_sizes": [
+   512,
+   256,
+   128
+  ],
+  "value_hidden_layer_sizes": [
+   512,
+   256,
+   128
+  ],
+  "policy_obs_key": "state",
+  "value_obs_key": "privileged_state"
+ },
+ "env": {
+  "variant": "repo",
+  "impl": "warp",
+  "ctrl_dt": 0.02,
+  "pd_dt": 0.004,
+  "kp": 35.0,
+  "kd": 0.5,
+  "action_scale": 0.5,
+  "episode_length": 1000,
+  "noise_level": 1.0,
+  "noise": {
+   "joint_pos": 0.03,
+   "joint_vel": 1.5,
+   "gyro": 0.2,
+   "gravity": 0.05,
+   "linvel": 0.1
+  },
+  "cmd_a": [
+   1.5,
+   0.8,
+   1.2
+  ],
+  "cmd_b": [
+   0.9,
+   0.25,
+   0.5
+  ],
+  "cmd_mean_s": 5.0,
+  "cmd_p_turn_in_place": null,
+  "tracking_sigma": 0.25,
+  "max_foot_height": 0.1,
+  "tracking_sigma_fine": 0.01,
+  "obs_linvel": true,
+  "obs_history": 1,
+  "scales": {
+   "tracking_lin_vel": 1.0,
+   "tracking_ang_vel": 0.5,
+   "lin_vel_z": -0.5,
+   "ang_vel_xy": -0.05,
+   "orientation": -5.0,
+   "dof_pos_limits": -1.0,
+   "pose": 0.5,
+   "termination": -1.0,
+   "stand_still": -1.0,
+   "torques": -0.0002,
+   "action_rate": -0.01,
+   "energy": -0.0002,
+   "feet_clearance": -0.5,
+   "feet_height": -0.2,
+   "feet_slip": -0.1,
+   "feet_air_time": 0.1,
+   "tracking_lin_vel_fine": 1.0,
+   "tracking_ang_vel_fine": 0.5
+  },
+  "soft_limit_factor": 0.95,
+  "fall_z": 0.15,
+  "fall_tilt_deg": 60.0,
+  "reset_xy": 0.5,
+  "reset_vel": 0.5,
+  "reset_yaw": 3.14,
+  "dr_friction": [
+   0.2,
+   1.2
+  ],
+  "dr_mass": null,
+  "dr_kick": [
+   1.5,
+   1.0,
+   3.0
+  ],
+  "graph_mode": null,
+  "num_envs": 1,
+  "naconmax_per_env": 32,
+  "njmax": 200
+ },
+ "jax": "0.12.1",
+ "devices": "[CudaDevice(id=0)]",
+ "cuda_visible": null,
+ "date_u": "2026-12-15T18:45:29Z"
+}

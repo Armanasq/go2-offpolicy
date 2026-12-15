@@ -1,0 +1,113 @@
+../go2-estimator-policy/.venv-rl/lib/python3.12/site-packages/jaxopt/__init__.py:59: DeprecationWarning: JAXopt is no longer maintained. See https://docs.jax.dev/en/latest/ for alternatives.
+  warnings.warn(
+../go2-estimator-policy/.venv-rl/lib/python3.12/site-packages/orbax/checkpoint/_src/multihost/colocated_transport.py:225: DeprecationWarning: jax.sharding.SingleDeviceSharding is deprecated; use jax.sharding.make_single_device_sharding or jax.sharding.is_single_device_sharding instead.
+  sharding: jax.sharding.SingleDeviceSharding,
+W1215 22:15:31.462221  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.178 because aliased operand 642 shares instruction with operand 683
+W1215 22:15:35.476183  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.178 because aliased operand 642 shares instruction with operand 683
+W1215 22:15:39.056455  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.260 because aliased operand 658 shares instruction with operand 659
+W1215 22:15:39.056516  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 Laptop GPU" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     ~/.cache/warp/1.20.1
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 0.54 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 0180963 load on device 'cuda:0' took 0.78 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 e70196f load on device 'cuda:0' took 0.54 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e70196f2 02489fd load on device 'cuda:0' took 0.53 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_651fd855 651fd85 load on device 'cuda:0' took 7.88 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4a33fc68 4a33fc6 load on device 'cuda:0' took 1.25 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_de18f281 de18f28 load on device 'cuda:0' took 0.97 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_f56c487c f56c487 load on device 'cuda:0' took 0.58 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.41 ms  (cached)
+Module _friction_dof__locals__kernel_e84bd0eb e84bd0e load on device 'cuda:0' took 0.49 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b34363ec b34363e load on device 'cuda:0' took 0.52 ms  (cached)
+Module _efc_contact_init__locals__kernel_bd0acf0f bd0acf0 load on device 'cuda:0' took 0.45 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_478b07c2 54ad3c0 load on device 'cuda:0' took 1.08 ms  (cached)
+Module _efc_contact_update__locals__kernel_c55ef6b6 c55ef6b load on device 'cuda:0' took 0.48 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 0.41 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 0.35 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 0.37 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 0.39 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward c6a6086 load on device 'cuda:0' took 0.98 ms  (cached)
+Module _comvel_branch__locals__kernel_6dd7a07b 6dd7a07 load on device 'cuda:0' took 0.36 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 9fc1fe0 load on device 'cuda:0' took 0.79 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.42 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 0.39 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.36 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 0.36 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_fe00ac92 0e61495 load on device 'cuda:0' took 0.67 ms  (cached)
+Module _solve_init_dof__locals__kernel_97dec1c4 97dec1c load on device 'cuda:0' took 0.34 ms  (cached)
+Module _inertia_scale__locals__kernel_df223018 df22301 load on device 'cuda:0' took 0.35 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver 8da1eba load on device 'cuda:0' took 0.65 ms  (cached)
+Module _mul_jac_vec_kernel__locals__kernel_7f9a436f 7f9a436 load on device 'cuda:0' took 0.39 ms  (cached)
+Module mul_m_kernel__locals___mul_m_743d2078 743d207 load on device 'cuda:0' took 0.50 ms  (cached)
+Module _update_constraint_efc__locals__kernel_f88fb519 f88fb51 load on device 'cuda:0' took 0.37 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_b9b7c3d5 b9b7c3d load on device 'cuda:0' took 0.35 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_902b3c52 902b3c5 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _update_gradient_grad__locals__kernel_90c32388 90c3238 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_225a8d88 956197b load on device 'cuda:0' took 1.09 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_2f87a421 eae6c2d load on device 'cuda:0' took 0.97 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_3bf60656 6617dad load on device 'cuda:0' took 0.55 ms  (cached)
+Module _solve_done__locals__kernel_6032df01 6032df0 load on device 'cuda:0' took 0.49 ms  (cached)
+Module _compute_damping_deriv__locals__kernel_8016f5e4 8016f5e load on device 'cuda:0' took 0.47 ms  (cached)
+Module _euler_damp_qfrc__locals__kernel_31afc350 31afc35 load on device 'cuda:0' took 0.48 ms  (cached)
+Module _next_velocity__locals__kernel_6adea783 6adea78 load on device 'cuda:0' took 0.44 ms  (cached)
+Module _next_position__locals__kernel_cfe076c2 cfe076c load on device 'cuda:0' took 0.38 ms  (cached)
+[18:45:50Z] step           0 (  0.0%) wall    0.3 min ETA    nan min | eval reward     4.15 len  704.7 | sps       nan std nan v_loss nan
+W1215 22:15:53.464452  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.445 because aliased operand 658 shares instruction with operand 659
+W1215 22:16:19.507124  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.178 because aliased operand 642 shares instruction with operand 683
+W1215 22:16:22.703280  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.260 because aliased operand 658 shares instruction with operand 659
+W1215 22:16:22.703340  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.548 because aliased operand 642 shares instruction with operand 683
+[18:46:32Z] step   2,293,760 (  2.2%) wall    1.0 min ETA   45.4 min | eval reward    10.43 len  867.9 | sps     80485 std 0.659 v_loss 0.0006
+W1215 22:16:34.137809  206394 dynamic_slice_fusion_rewriter_v2.cc:190] DynamicSliceFusionRewriterV2: skipping ffi_call.445 because aliased operand 658 shares instruction with operand 659
+[18:46:59Z] step   4,587,520 (  4.4%) wall    1.5 min ETA   32.1 min | eval reward    14.35 len  840.0 | sps    107772 std 0.537 v_loss 0.0005
+[18:47:21Z] step   6,881,280 (  6.7%) wall    1.9 min ETA   26.1 min | eval reward    15.45 len  792.4 | sps    145072 std 0.449 v_loss 0.0005
+[18:47:43Z] step   9,175,040 (  8.9%) wall    2.2 min ETA   22.7 min | eval reward    17.90 len  838.3 | sps    152396 std 0.387 v_loss 0.0006
+[18:48:03Z] step  11,468,800 ( 11.1%) wall    2.6 min ETA   20.5 min | eval reward    18.28 len  825.4 | sps    157658 std 0.347 v_loss 0.0006
+[18:48:24Z] step  13,762,560 ( 13.3%) wall    2.9 min ETA   18.9 min | eval reward    20.48 len  885.1 | sps    158368 std 0.315 v_loss 0.0006
+[18:48:45Z] step  16,056,320 ( 15.6%) wall    3.2 min ETA   17.6 min | eval reward    21.85 len  904.6 | sps    157811 std 0.293 v_loss 0.0006
+[18:49:05Z] step  18,350,080 ( 17.8%) wall    3.6 min ETA   16.6 min | eval reward    22.73 len  931.7 | sps    159806 std 0.280 v_loss 0.0006
+[18:49:26Z] step  20,643,840 ( 20.0%) wall    3.9 min ETA   15.7 min | eval reward    24.68 len  967.8 | sps    158683 std 0.271 v_loss 0.0006
+[18:49:46Z] step  22,937,600 ( 22.2%) wall    4.3 min ETA   14.9 min | eval reward    25.77 len  955.3 | sps    161336 std 0.264 v_loss 0.0007
+[18:50:06Z] step  25,231,360 ( 24.4%) wall    4.6 min ETA   14.2 min | eval reward    29.07 len  970.5 | sps    164308 std 0.263 v_loss 0.0008
+[18:50:27Z] step  27,525,120 ( 26.7%) wall    4.9 min ETA   13.6 min | eval reward    28.49 len  931.9 | sps    165420 std 0.270 v_loss 0.0011
+[18:50:47Z] step  29,818,880 ( 28.9%) wall    5.3 min ETA   13.0 min | eval reward    33.02 len  971.3 | sps    168007 std 0.279 v_loss 0.0013
+[18:51:08Z] step  32,112,640 ( 31.1%) wall    5.6 min ETA   12.5 min | eval reward    34.54 len  942.4 | sps    166239 std 0.288 v_loss 0.0015
+[18:51:29Z] step  34,406,400 ( 33.3%) wall    6.0 min ETA   12.0 min | eval reward    38.08 len  973.8 | sps    164474 std 0.297 v_loss 0.0015
+[18:51:50Z] step  36,700,160 ( 35.6%) wall    6.3 min ETA   11.5 min | eval reward    39.46 len  985.5 | sps    162901 std 0.302 v_loss 0.0016
+[18:52:11Z] step  38,993,920 ( 37.8%) wall    6.7 min ETA   11.0 min | eval reward    40.53 len  978.5 | sps    165127 std 0.308 v_loss 0.0016
+[18:52:33Z] step  41,287,680 ( 40.0%) wall    7.1 min ETA   10.6 min | eval reward    40.46 len  969.8 | sps    164445 std 0.319 v_loss 0.0016
+[18:52:54Z] step  43,581,440 ( 42.2%) wall    7.4 min ETA   10.1 min | eval reward    40.36 len  962.0 | sps    163521 std 0.328 v_loss 0.0016
+[18:53:15Z] step  45,875,200 ( 44.4%) wall    7.8 min ETA    9.7 min | eval reward    41.47 len  978.9 | sps    163338 std 0.330 v_loss 0.0016
+[18:53:37Z] step  48,168,960 ( 46.7%) wall    8.1 min ETA    9.3 min | eval reward    40.23 len  950.1 | sps    164439 std 0.336 v_loss 0.0016
+[18:53:58Z] step  50,462,720 ( 48.9%) wall    8.5 min ETA    8.9 min | eval reward    41.15 len  970.4 | sps    164492 std 0.340 v_loss 0.0016
+[18:54:20Z] step  52,756,480 ( 51.1%) wall    8.8 min ETA    8.4 min | eval reward    42.55 len  986.9 | sps    164337 std 0.342 v_loss 0.0015
+[18:54:41Z] step  55,050,240 ( 53.3%) wall    9.2 min ETA    8.0 min | eval reward    41.62 len  967.4 | sps    165726 std 0.345 v_loss 0.0015
+[18:55:02Z] step  57,344,000 ( 55.6%) wall    9.5 min ETA    7.6 min | eval reward    43.48 len  996.4 | sps    165113 std 0.343 v_loss 0.0015
+[18:55:23Z] step  59,637,760 ( 57.8%) wall    9.9 min ETA    7.2 min | eval reward    43.75 len  989.8 | sps    166010 std 0.348 v_loss 0.0015
+[18:55:44Z] step  61,931,520 ( 60.0%) wall   10.2 min ETA    6.8 min | eval reward    43.02 len  992.8 | sps    165942 std 0.351 v_loss 0.0015
+[18:56:05Z] step  64,225,280 ( 62.2%) wall   10.6 min ETA    6.4 min | eval reward    42.99 len  990.6 | sps    166526 std 0.351 v_loss 0.0015
+[18:56:27Z] step  66,519,040 ( 64.4%) wall   10.9 min ETA    6.0 min | eval reward    42.58 len  985.0 | sps    166542 std 0.354 v_loss 0.0015
+[18:56:48Z] step  68,812,800 ( 66.7%) wall   11.3 min ETA    5.6 min | eval reward    43.75 len  979.5 | sps    166621 std 0.355 v_loss 0.0015
+[18:57:09Z] step  71,106,560 ( 68.9%) wall   11.7 min ETA    5.3 min | eval reward    44.05 len  997.7 | sps    165772 std 0.357 v_loss 0.0015
+[18:57:30Z] step  73,400,320 ( 71.1%) wall   12.0 min ETA    4.9 min | eval reward    44.37 len  993.9 | sps    165894 std 0.357 v_loss 0.0015
+[18:57:51Z] step  75,694,080 ( 73.3%) wall   12.4 min ETA    4.5 min | eval reward    43.18 len  983.1 | sps    164970 std 0.354 v_loss 0.0015
+[18:58:13Z] step  77,987,840 ( 75.6%) wall   12.7 min ETA    4.1 min | eval reward    43.90 len  991.2 | sps    165183 std 0.356 v_loss 0.0015
+[18:58:34Z] step  80,281,600 ( 77.8%) wall   13.1 min ETA    3.7 min | eval reward    43.31 len  983.9 | sps    163983 std 0.355 v_loss 0.0015
+[18:58:56Z] step  82,575,360 ( 80.0%) wall   13.4 min ETA    3.4 min | eval reward    44.47 len  998.8 | sps    165758 std 0.355 v_loss 0.0015
+[18:59:16Z] step  84,869,120 ( 82.2%) wall   13.8 min ETA    3.0 min | eval reward    43.70 len  983.5 | sps    166804 std 0.353 v_loss 0.0015
+[18:59:37Z] step  87,162,880 ( 84.4%) wall   14.1 min ETA    2.6 min | eval reward    43.14 len  992.6 | sps    168873 std 0.355 v_loss 0.0015
+[18:59:58Z] step  89,456,640 ( 86.7%) wall   14.5 min ETA    2.2 min | eval reward    44.17 len  982.4 | sps    167655 std 0.352 v_loss 0.0014
+[19:00:19Z] step  91,750,400 ( 88.9%) wall   14.8 min ETA    1.9 min | eval reward    44.59 len  978.7 | sps    168051 std 0.353 v_loss 0.0015
+[19:00:40Z] step  94,044,160 ( 91.1%) wall   15.2 min ETA    1.5 min | eval reward    44.65 len  985.3 | sps    166993 std 0.357 v_loss 0.0015
+[19:01:01Z] step  96,337,920 ( 93.3%) wall   15.5 min ETA    1.1 min | eval reward    44.68 len  986.4 | sps    168146 std 0.359 v_loss 0.0015
+[19:01:22Z] step  98,631,680 ( 95.6%) wall   15.9 min ETA    0.7 min | eval reward    44.11 len  991.6 | sps    167911 std 0.361 v_loss 0.0015
+[19:01:43Z] step 100,925,440 ( 97.8%) wall   16.2 min ETA    0.4 min | eval reward    43.57 len  980.0 | sps    166487 std 0.359 v_loss 0.0014
+[19:02:04Z] step 103,219,200 (100.0%) wall   16.6 min ETA    0.0 min | eval reward    44.21 len  984.2 | sps    167735 std 0.359 v_loss 0.0015
+done in 16.6 min
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='../go2-offpolicy/runs/P_s2/progress.jsonl' mode='a' encoding='UTF-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+EXIT 0
