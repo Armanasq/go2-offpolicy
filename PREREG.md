@@ -116,3 +116,39 @@ The smoke run showed that an untrained F1 actor, evaluated deterministically, sc
 ## Amendment 3 (2026-12-15, after the PPO baseline, before any F1 or F2 timed run)
 - The PPO median T on the laptop is 274 s (238, 300, 274), so the cap per off-policy run is max(3 × 274, 900) = 900 s of training wall-clock
 - F2 follows the same seed rule as F1: seeds 0 and 1, then seed 2 only if at least one of them reaches the target within the cap. It runs after F1 without waiting, so the GPU does not sit idle
+
+## Step 1. Why does the off-policy plateau sit at about twice PPO's P2? (2026-12-16, before any step 1 code ran)
+
+### Phenomenon and outcome
+In step 0 every off-policy run settled at P2 ≈ 0.017-0.023 m/s while PPO settled at 0.008-0.0095. The outcome for each run here is its plateau P2: the median P2 over checkpoints whose env-step count lies in [15 M, 22.3 M]. Using env steps rather than time makes the outcome the same on any GPU. Recomputed from the existing F2 curves (checkpoints every 0.385 M steps, 19-20 per window): F2 seeds 0, 1, 2 give 0.01699, 0.01815, 0.01859, mean 0.01791, SD 0.00083. PPO's plateau (median from 600 s of training to the end, ≥ 90 M steps) is 0.0083, 0.0095, 0.0087, mean 0.0088. The gap is 0.0091 m/s.
+
+### Answerability
+Each ablation runs 2 seeds, compared with the 3 existing F2 seeds. SE of the difference = 0.00083 × sqrt(1/2 + 1/3) = 0.00076. With t(0.975, 3) = 3.18 and t(0.8, 3) = 0.98, the MDE is 4.16 × 0.00076 = 0.0032 m/s, about 35 % of the gap. An ablation that removes at least a third of the gap is detectable; smaller contributions are not, and a null result for a factor does not rule out a contribution below 0.0032. The SD comes from only 3 seeds, so the MDE itself is uncertain (a 95 % interval for an SD from 2 degrees of freedom spans roughly 0.5× to 6×).
+
+### D1, no training (CPU), the phenomenon
+For the final checkpoint of each PPO run (P_s0-2 at 103 M steps) and each off-policy run (F1_s0-1, F2_s0-2), per fixed command: the signed mean error of the heading-frame velocity over the scoring window, split into along-command and cross-command components (for commands with |v_xy| > 0; x and y for the others), the yaw-rate error, the within-window SD of v_x and v_y, and the difference between the means of the window's two halves (a drift indicator). It answers whether the off-policy excess is a steady bias (for example under-speed) or slow fluctuation, and on which commands. Known answer: the mean over commands of |signed mean error| must reproduce each policy's P2 from `eval_p2.py` to 1e-12 (for C's final policy, 0.011955 from server A). D1 is reported before any D2 result is read, and it does not change D2.
+
+### D2, training, one factor at a time
+Each run is F2 (step 0, 2 updates per env step) to 21744 iterations (22.27 M env steps, where the F2 runs stopped), checkpoints every 376 iterations (0.385 M steps, the step 0 spacing), seeds 0 and 1:
+- (a) clip: exploration action clipped to [−1, 1] before the environment and the buffer (the step 0 solver-warning test traced the warnings to unclipped noise)
+- (b) support: C51 support [−2.5, 2.5] with 101 atoms (spacing 0.05) instead of [−10, 10] (0.2). Q stayed within 0 to 1.85 in all step 0 runs
+- (c) kernel: tracking_sigma_fine 0.01 → 0.05 in the training reward (and the in-loop evaluation). This changes the task's reward; P2 stays the yardstick, and PPO was trained at 0.01
+- control: F2 base seed 0 re-run on server B's GPU 0, to check that the hardware and GPU nondeterminism do not move the plateau
+
+Runs go on the laptop GPU and server B GPU 0, one run per GPU at a time. Wall-clock is not an outcome here, so sharing server B's GPU with other users' jobs is acceptable. Checkpoints are scored on the laptop CPU (server B has no CPU evaluation environment).
+
+### Decision rule per factor
+A factor explains part of the plateau if its 2-seed mean plateau is lower than the F2 mean (0.01791) by more than 2 SE (0.0015) and by at least the MDE (0.0032). A factor whose mean is higher by the same margins makes it worse, which is reported too. Anything else is "no detectable effect". The results are given as differences with SE, using the pooled SD of the 3 base seeds and the 2 ablation seeds.
+
+### Kill condition and budget
+- The control is scored first. If its plateau differs from F2 seed 0's (0.01699) by more than the MDE, the ablations are not interpreted; the hardware or nondeterminism problem is reported instead
+- Budget 4 GPU-h for step 1, all GPUs counted. Expected 7 runs × about 25 min
+- A failed smoke check stops the work until a test finds its cause
+
+### Smoke test for step 1 (criteria fixed now)
+- T1, known answer from server A: on the laptop CPU, `eval_p2.py` reproduces C's P2 0.011955 ± 0.0006 with 0 falls (S1 again, the scoring machine is unchanged)
+- T2, D1 known answer: the D1 decomposition of C's final policy reproduces P2 = 0.011955 to 1e-12
+- T3, factor (a): in a 60 s run with clipping on, every stored action lies in [−1, 1]; with clipping off (base), some do not
+- T4, factor (b): the support has spacing 0.05 to 1e-6, and the hand case r = 0.125, no bootstrap, puts 0.5 / 0.5 on the atoms at 0.10 and 0.15
+- T5, factor (c): the environment built for (c) has tracking_sigma_fine 0.05, and its fine tracking term at a 0.1 m/s error equals exp(−0.01/0.05) = 0.8187 by hand
+- T6, server B: a 60 s F2 run on server B GPU 0 completes, its checkpoints score on the laptop, and its iteration-0 checkpoint gives P2 0.280 ± 0.01 (S2's hand value)
