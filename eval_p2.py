@@ -41,6 +41,7 @@ def main(args):
     groups = {}
     for a in map(pathlib.Path, args):
         files = sorted(a.glob('*.npz')) if a.is_dir() else [a]
+        assert files, f'no checkpoints in {a}'
         groups[a] = files
     with Pool(min(16, os.cpu_count())) as pool:
         res = dict((f, (e, fl)) for f, e, fl in pool.map(score, [f for fs in groups.values() for f in fs]))

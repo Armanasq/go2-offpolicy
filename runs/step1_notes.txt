@@ -1,1 +1,7 @@
 2026-12-16 01:27:41 +0330 start S1a_s0 (15772 MiB free)
+2026-12-16 01:50:01 +0330 end S1a_s0 EXIT 0 0 solver warnings
+2026-12-16 01:50:01 +0330 start S1a_s1 (15772 MiB free)
+2026-12-16 01:51:04 +0330 scored S1a_s0
+2026-12-16 02:00:52 +0330 scored S1ctl_s0
+2026-12-16 02:04:58 +0330 correction: the 02:00:52 'scored S1ctl_s0' line scored an empty directory (rsync without -a copied no checkpoints, p2.json was {}); removed, rsync fixed, eval_p2 now refuses an empty run
+2026-12-16 02:09:03 +0330 scored S1ctl_s0
