@@ -186,3 +186,25 @@ The hand calculation gives about 0.1 reward per 5 s window from the linear terms
 
 ### Budget
 0.5 GPU-h on the laptop GPU, evaluation only. A failed smoke check stops the work until a test finds its cause.
+
+## Step 3. Does removing the under-speed remove the plateau gap? (2026-12-16, after step 2, before any step 3 code ran)
+
+### Question
+Step 1 D1 attributes the off-policy excess to the along-command shortfall by decomposition. Step 3 tests this by intervention on the CPU harness that defines P2: each final policy (F1_s0-1, F2_s0-2, and P_s0-2 as contrast) is scored with the command it observes scaled by a fixed s = 1.03, the middle of step 2's best scales (1.02-1.04), chosen now and the same for every policy. P2 is scored against the true command, as always. This is a measurement of where the gap comes from, not a proposed fix: a scaled command recalibrates a trained policy and leaves the learner unchanged.
+
+### Outcome and decision rule (fixed now)
+Final-checkpoint P2 at s = 1 (step 1 D1): F1 0.0165, 0.0162; F2 0.0146, 0.0186, 0.0188 (mean 0.0170); PPO 0.0138, 0.0119, 0.0113.
+- Paired difference per off-policy policy, P2(1.03) − P2(1), and its mean and SE over the 5 policies.
+- "The shortfall is the gap" if the 5-policy mean at s = 1.03 is at or below PPO's largest seed (0.0138) and the mean difference is negative by more than 2 SE.
+- "Part of the gap" if the mean difference is negative by more than 2 SE but the mean stays above 0.0138.
+- "Not the gap" otherwise.
+- PPO at s = 1.03 is descriptive (expected worse, since it is not biased).
+
+### Answerability
+The CPU evaluation is deterministic for a given policy, so each paired difference has no evaluation noise; the SE comes from the spread over 5 policies. If the shortfall is the gap, the expected reduction is about the gap at the final checkpoints, 0.0170 − 0.0123 = 0.0047, against an expected SE near 0.001.
+
+### Smoke test (criteria fixed now)
+- Q1, known answer from step 1: with s = 1.00 the wrapped controller reproduces F2_s0's published P2 0.014626163021548805 to 1e-12
+- Q2, accounting: at s = 1.03 the command passed to the policy's observation equals 1.03 × module 16's command at the first control call of a moving command
+- Budget: CPU only, under 10 minutes
+
