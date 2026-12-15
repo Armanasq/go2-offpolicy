@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it and identify the exact revision used."
+title: "go2-offpolicy: a timed comparison of FastTD3 and PPO on Unitree Go2 locomotion"
+type: software
+authors:
+  - family-names: "Asgharpoor Golroudbari"
+    given-names: "Arman"
+    orcid: "https://orcid.org/0000-0001-6271-4533"
+repository-code: "https://github.com/Armanasq/go2-offpolicy"
+url: "https://github.com/Armanasq/go2-offpolicy"
+preferred-citation:
+  type: generic
+  title: "go2-offpolicy: a timed comparison of FastTD3 and PPO on Unitree Go2 locomotion"
+  authors:
+    - family-names: "Asgharpoor Golroudbari"
+      given-names: "Arman"
+      orcid: "https://orcid.org/0000-0001-6271-4533"
+  year: 2026
+  url: "https://github.com/Armanasq/go2-offpolicy"

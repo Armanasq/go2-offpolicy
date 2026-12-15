@@ -1,8 +1,20 @@
 # go2-offpolicy
 
-A timed comparison of an off-policy learner (FastTD3, re-implemented in JAX) against brax PPO on the Unitree Go2 joystick task of go2-rl-locomotion, on one laptop GPU (RTX 4090 Laptop, 16 GiB). The question, the target, the minimum detectable effect, the budget and the kill conditions were fixed in `PREREG.md` before any code ran. Results and errors are in `REPORT.md`.
+A timed comparison of an off-policy learner (FastTD3, re-implemented in JAX) against brax PPO on the Unitree Go2 joystick task of go2-rl-locomotion, on one laptop GPU (RTX 4090 Laptop, 16 GiB). The question, the target, the minimum detectable effect, the budget and the kill conditions were fixed in `PREREG.md` before any code ran. The study is in progress: the status below is updated as runs finish, and `runs/F1_note.md` records the first verdict.
 
 The deciding measurement is training wall-clock until a policy tracks module 16's 10 fixed commands with P2 ≤ 0.015 m/s and no falls at two consecutive checkpoints. P2 comes from go2-nav-sim's CPU MuJoCo harness, the same code that scored PPO run C on server A.
+
+## Status
+
+Arm F1 (FastTD3) is finished. Under the registered rule (kill condition K1) it is **not faster than PPO**: neither seed reached the target within the 900 s cap, so seed 2 was not run. Numbers from `runs/F1_note.md` and `results/summary.json`:
+
+| Run | Time to target | Env steps | P2 at last checkpoint (m/s) | Best checkpoint P2 (m/s) | Falls |
+|---|---|---|---|---|---|
+| F1 seed 0 | not reached in 900 s | 7.23 M | 0.0165 | 0.0132 | 0 |
+| F1 seed 1 | not reached in 900 s | 7.2 M | 0.0162 | 0.0152 | 0 |
+| PPO seeds 0, 1, 2 | 238, 300, 274 s | 34-44 M at the target | 0.0138, 0.0119, 0.0113 at 655 s | 0.0063, 0.0055, 0.0053 | 0 |
+
+F1 brings P2 to about 0.017-0.02 m/s within 330-400 s, about 1.5 times PPO's time to target, then stays between 0.015 and 0.031 m/s until the cap. Its deterministic in-loop reward at the cap (51.0, 51.7) is not comparable with brax's stochastic reward for PPO (44-45) until the PPO checkpoints are re-evaluated deterministically with `ppo_det_eval.py`. Arm F2 is running.
 
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
@@ -28,3 +40,11 @@ python export_ppo.py P_s0 P_s1 P_s2 && python eval_p2.py runs/P_s0/np runs/P_s1/
 ./run_queue.sh "f1 0 900" "f1 1 900" "f1 2 900"
 python eval_p2.py runs/F1_s0 runs/F1_s1 runs/F1_s2 && python3 analyse.py
 ```
+
+## Citation
+
+See `CITATION.cff`. Related repositories: [go2-rl-locomotion](https://github.com/Armanasq/go2-rl-locomotion) (PPO run C and the environment), [go2-nav-sim](https://github.com/Armanasq/go2-nav-sim) (CPU evaluation harness). FastTD3: Seo et al., "FastTD3: Simple, fast, and capable reinforcement learning for humanoid control", arXiv:2505.22642, 2025.
+
+## License
+
+MIT, see `LICENSE`.
