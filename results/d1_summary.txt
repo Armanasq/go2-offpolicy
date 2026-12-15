@@ -1,0 +1,18 @@
+Step 1 D1 (written 2026-12-16 before any D2 result was read)
+
+Registered part, final checkpoints (PPO at 103 M steps, F1 at 7.2 M, F2 at 22.3 M). Means over seeds, m/s:
+group  P2      mean|e_par|  mean e_par  mean|e_perp|  mean|e_wz| (rad/s)  window SD  drift
+PPO    0.0123  0.0106       +0.0010     0.0049        0.0154              0.0082     0.0012
+F1     0.0163  0.0141       -0.0140     0.0065        0.0288              0.0064     0.0018
+F2     0.0174  0.0147       -0.0147     0.0073        0.0253              0.0077     0.0018
+Known answer: the decomposition reproduces eval_p2's P2 to 0.0 for all 8 policies and C (T2).
+
+Exploratory part (not registered), every plateau checkpoint (F2 [15 M, 22.3 M] env steps, 59 checkpoints; PPO from 600 s, 14):
+PPO  P2 0.0096 | moving commands: mean e_par -0.0018, e_par < 0 in 55 %, mean |e_perp| 0.0046, SD 0.0090, drift 0.0012 | turn in place |e_wz| 0.017 | stand 0.0079
+F2   P2 0.0176 | moving commands: mean e_par -0.0188, e_par < 0 in 98 %, mean |e_perp| 0.0073, SD 0.0080, drift 0.0016 | turn in place |e_wz| 0.078 | stand 0.0011
+
+Finding: the off-policy excess is a steady under-speed bias, not fluctuation. On every moving command, in 98 % of
+checkpoint-command pairs, the off-policy policies walk 0.01-0.03 m/s slower than commanded and turn in place about
+0.08 rad/s short of 0.8 rad/s. PPO's along-command error has no consistent sign. Within-window SD and half-window drift are
+the same size in both. Standing still is tracked better by the off-policy policies (0.001 against 0.008). The cross-command
+error accounts for about 0.007 of F2's P2, close to PPO's whole P2. The along-command shortfall is the gap.

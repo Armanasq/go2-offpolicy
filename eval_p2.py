@@ -24,8 +24,9 @@ class ReluPolicy(policy_np.NumpyPolicy):
 
 def controller(npz, d):
     ctrl = policy_np.HarnessController(npz, d)
-    z = np.load(npz)
-    if 'act' in z.files and str(z['act']) == 'relu':
+    with np.load(npz) as z:
+        relu = 'act' in z.files and str(z['act']) == 'relu'
+    if relu:
         ctrl.pi = ReluPolicy(npz)
     return ctrl
 
