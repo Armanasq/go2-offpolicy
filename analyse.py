@@ -44,7 +44,8 @@ def main():
         res[run.name] = dict(T_015_s=t15, steps_015=s15, T_012_s=t12, steps_012=s12, n_ckpt=len(c), last_train_s=c[-1][0],
                              last_P2=c[-1][2], last_falls=c[-1][3], last_eval_reward=c[-1][4],
                              best_P2=min(x[2] for x in c), curve=c)
-        print(f'{run.name:6s} T(0.015) {t15 if t15 is None else round(t15, 1)!s:>7} s at {'-' if s15 is None else f'{s15 / 1e6:.2f}'} M | '
+        ms15 = '-' if s15 is None else f'{s15 / 1e6:.2f}'
+        print(f'{run.name:6s} T(0.015) {t15 if t15 is None else round(t15, 1)!s:>7} s at {ms15} M | '
               f'T(0.012) {t12 if t12 is None else round(t12, 1)!s:>7} s | last ckpt {c[-1][0]:.0f} s P2 {c[-1][2]:.4f} falls {c[-1][3]} '
               f'R {c[-1][4]:.1f} | best P2 {res[run.name]["best_P2"]:.4f}')
     ppo = [v['T_015_s'] for k, v in res.items() if k.startswith('P_')]
