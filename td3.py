@@ -42,6 +42,7 @@ F1 = dict(num_envs=1024, buffer_per_env=5120, batch=32768, num_updates=8, policy
           critic_hidden=1024, actor_hidden=512, init_scale=0.01, lr=3e-4, weight_decay=0.1, learning_starts=10,
           bf16=True, norm_eps=1e-2, episode_length=1000,
           clip_explore=False,   # step 1 factor (a): clip the exploration action to [-1, 1] (FastTD3 does not)
+          weight_decay_actor=None,   # step 4 factor (d): actor-only AdamW weight decay; None = weight_decay (unchanged)
           env={})               # step 1 factor (c): go2_env overrides on top of run C's settings
 
 
@@ -125,13 +126,15 @@ class Learner:
         self.q = QNet(c['critic_hidden'], c['num_atoms'], dt)
         self.z = jnp.linspace(c['v_min'], c['v_max'], c['num_atoms'])
         self.opt = optax.adamw(c['lr'], weight_decay=c['weight_decay'])
+        wda = c.get('weight_decay_actor')
+        self.opt_actor = self.opt if wda is None else optax.adamw(c['lr'], weight_decay=wda)
         self.n_obs, self.n_cobs, self.n_act = n_obs, n_cobs, n_act
 
     def init(self, key):
         ka, kq = jax.random.split(key)
         pa = self.actor.init(ka, jnp.zeros((1, self.n_obs)))
         pq = jax.vmap(lambda k: self.q.init(k, jnp.zeros((1, self.n_cobs)), jnp.zeros((1, self.n_act))))(jax.random.split(kq))
-        return dict(actor=pa, q=pq, q_targ=pq, opt_a=self.opt.init(pa), opt_q=self.opt.init(pq))
+        return dict(actor=pa, q=pq, q_targ=pq, opt_a=self.opt_actor.init(pa), opt_q=self.opt.init(pq))
 
     def qs(self, pq, o, a):
         return jax.vmap(self.q.apply, in_axes=(0, None, None))(pq, o, a)          # (2, B, atoms)
@@ -162,7 +165,7 @@ class Learner:
             v = (jax.nn.softmax(self.qs(p['q'], co, self.actor.apply(pa, o))) * self.z).sum(-1)
             return -jnp.minimum(v[0], v[1]).mean()
         l, g = jax.value_and_grad(loss)(p['actor'])
-        upd, opt_a = self.opt.update(g, p['opt_a'], p['actor'])
+        upd, opt_a = self.opt_actor.update(g, p['opt_a'], p['actor'])
         return p | dict(actor=optax.apply_updates(p['actor'], upd), opt_a=opt_a), l
 
 

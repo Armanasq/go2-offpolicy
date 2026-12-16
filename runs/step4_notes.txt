@@ -1,0 +1,2 @@
+2026-12-16 03:40:12 +0330 start S4k2 (15772 MiB free)
+2026-12-16 03:41:41 +0330 end S4k2 EXIT 0 0 solver warnings

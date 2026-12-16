@@ -1,0 +1,6 @@
+~/project/go2-estimator-policy/.venv-rl/lib/python3.12/site-packages/jaxopt/__init__.py:59: DeprecationWarning: JAXopt is no longer maintained. See https://docs.jax.dev/en/latest/ for alternatives.
+  warnings.warn(
+B-K1 wd_actor=0 leaves actor unchanged: True; critic decays to hand value: 0.0e+00; default actor decays to hand value: 0.0e+00 PASS
+B-K3 weight_decay_actor unset -> actor uses the shared optimiser object: PASS
+B-K2 (dtype) bf16 off: 8 matmuls in ['float32']; default: 8 in ['bfloat16'] PASS
+SMOKE (B-K1, B-K2 dtype, B-K3) PASS
