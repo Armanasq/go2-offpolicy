@@ -3,4 +3,5 @@ runs/*/ckpt_*.pkl
 *.log.tmp
 runs/*/ckpt_*.npz
 runs/*/np/*.npz
-smoke/video_smoke.*
+smoke/video_smoke.mp4
+smoke/video_smoke.json
