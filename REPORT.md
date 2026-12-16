@@ -218,3 +218,52 @@ The 5 off-policy policies fall from a mean of 0.0170 to 0.0114, a paired differe
 
 ### Compute, step 3
 CPU only, under 10 minutes on the laptop.
+
+## Step 4: why does the off-policy learner stop short of the reward's optimum? (2026-12-16)
+
+Registered in two phases in `PREREG.md`: phase A (commit 6bb8e12) before any step 4 code ran, phase B (commit 1327829) after phase A's numbers and before any phase B code ran. The outcome is the under-speed itself: b, the mean signed along-command error over the 7 moving commands on the CPU harness, and a run's plateau b, the median over its checkpoints in [15 M, 22.3 M] env steps.
+
+### Errors in this step
+1. The phase A registration quotes F2_s0's known answer as −0.016668…; the value in `results/d1.json`, which the criterion names as its source, is −0.0166545. The check was run against the file and passed. The typo stays in the append-only PREREG
+2. Correction of my step 1 claim that the solver warnings come from unclipped exploration because both clipped runs had 0. One of the two new clipped runs (S4a_s2) logged 2. Clipping removes most of the warnings, not all
+3. Server B's clone of this repository was still on the history from before the 2026-12-16 rewrite. Moving it to the new history (`git reset --hard`) replaced four untracked step 1 run logs there with their committed copies, which differ only in having local paths stripped. The checkpoints there were not touched (59 per run)
+4. Not explained: S4d_s0 (actor weight decay 0, seed 0) logged 19 solver warnings, against 7-11 in every other unclipped full-length run
+
+### Smoke tests
+
+| Check | Criterion | Measured | Result |
+|---|---|---|---|
+| A-K1, known answer from step 1 | phase A's b for F2_s0's final checkpoint = the value from `results/d1.json` to 1e-12 | difference 0.0 | PASS |
+| A-K2 | plateau checkpoints are the ones in `results/d1_window.json` | same files (20, 20, 19) | PASS |
+| B-K1, hand value | weight_decay_actor 0: one step with zero gradient leaves the actor unchanged; critic and default actor decay to p × (1 − 3e-5) to 1e-7 | unchanged; differences 0.0 | PASS |
+| B-K2 | float32: all actor and critic matmuls in float32; a 400-iteration run completes | 8 matmuls in float32 (8 in bf16 by default); run completed, peak 7.05 GB, 0 solver warnings | PASS |
+| B-K3 | weight_decay_actor unset: actor and critic share one optimiser, as before | same object | PASS |
+| Analysis script | re-scoring S1a_s0 reproduces phase A's plateau b | difference 0.0 | PASS |
+
+The 400-iteration run logs `nan` losses at iteration 0, before any update; F2_s0 and the step 1 control log the same line, and every later metric is finite.
+
+### Phase A (existing checkpoints, CPU)
+- A1, a fixed point: F2's slopes of b after 10 M env steps are +0.00013 ± 0.00014, −0.00049 ± 0.00022 and +0.00040 ± 0.00020 per M steps. Longer training at these settings would not close the bias
+- A3: F2 plateau b −0.0185, −0.0188, −0.0206 (mean −0.0193, SD 0.0011), MDE 0.0042 for a 2-seed arm, so phase B was answerable
+- A2 (descriptive): plateau b for step 1's clipping arm −0.0168 and −0.0120, support −0.0205 and −0.0210, kernel −0.0225 and −0.0217, control −0.0194. This is why phase B re-tested clipping on new seeds
+
+### Phase B result
+
+| Arm | Seeds | Plateau b (m/s) | Turn shortfall (rad/s) | Plateau P2 | Change of b toward zero ± SE | Verdict | Solver warnings |
+|---|---|---|---|---|---|---|---|
+| F2 | 0, 1, 2 | −0.0185, −0.0188, −0.0206 | 0.084, 0.087, 0.064 | mean 0.0179 | | | 6, 8, 12 |
+| (d) actor weight decay 0 | 0, 1 | −0.0171, −0.0167 | 0.070, 0.101 | 0.0168, 0.0167 | +0.0024 ± 0.0008 | no detectable effect | 19, 11 |
+| (e) float32 | 0, 1 | −0.0176, −0.0166 | 0.082, 0.083 | 0.0164, 0.0151 | +0.0022 ± 0.0009 | no detectable effect | 7, 9 |
+| (a') clipped exploration | 2, 3 | −0.0154, −0.0134 | 0.064, 0.089 | 0.0159, 0.0164 | +0.0049 ± 0.0011 | causes part of the shortfall | 2, 0 |
+
+Clipping the exploration action to the action bounds causes part of the shortfall. On two fresh seeds it moves b toward zero by 0.0049, the same amount as step 1's two seeds (+0.0049), and that replication is what the verdict rests on. It is about a quarter of the bias: the clipped runs still walk 0.014 m/s slow. Actor weight decay and bf16 each move b by about 0.002, at 2.4-2.9 SE but below the 0.0042 the design can detect. Taken at face value, each would account for about a tenth of the bias. No arm moves the turn shortfall beyond the F2 seed spread.
+
+So about three quarters of the under-speed is not explained by any factor tested in steps 1 and 4 (exploration clipping, critic support, tracking kernel, actor weight decay, bf16). `results/step4a.json`, `results/step4b.json` and `results/step4b_traj.json` have the numbers.
+
+### What step 4 does not show
+- Factors in combination. The three phase B shifts may add up, but no combined run was made
+- Factors not tested: the exploration noise scale itself (std 0.2-0.8 per environment; clipping only bounds the result), the critic's target-policy smoothing noise (0.2), the actor learning rate, n-step returns
+- Whether the clipping effect would hold with other noise scales or more updates per step
+
+### GPU time, step 4
+About 2.5 GPU-h on the laptop (six runs of 22-31 min from 03:42 to 06:12 local time, plus a 90 s smoke run), within the 4 GPU-h budget. Phase A, the scoring and the trajectories ran on CPU. No server GPU was used.

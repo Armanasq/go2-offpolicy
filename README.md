@@ -32,6 +32,8 @@ Step 2 (registered before it ran, evaluation only) asked whether the reward itse
 
 Step 3 (registered) scored the same final policies on the CPU harness with the observed command scaled by a fixed 1.03. Off-policy P2 falls from 0.0170 to 0.0114 (−0.0056 ± 0.0005), below PPO's largest seed, so the under-speed is the whole off-policy excess. This recalibrates trained policies; it does not fix the learner. `results/step3.json` has the numbers.
 
+Step 4 (registered in two phases) asked why the learner stops short. The bias is a fixed point: it does not shrink over the last 12 M env steps. Changing one factor at a time on two new seeds each, clipped exploration moves the speed error toward zero by 0.0049 ± 0.0011 m/s, replicating step 1's two seeds (+0.0049); that is about a quarter of the 0.019 m/s bias. Actor weight decay 0 (+0.0024 ± 0.0008) and float32 instead of bf16 (+0.0022 ± 0.0009) stay below the 0.0042 the design can detect. About three quarters of the under-speed remain unexplained. `results/step4b.json` has the numbers.
+
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
 - `ppo_baseline.py` runs go2-rl `train.py` unchanged (run C's recipe) and writes here
@@ -41,6 +43,8 @@ Step 3 (registered) scored the same final policies on the CPU harness with the o
 - `d1_decompose.py` splits P2 into along-command, cross-command and yaw error, `run_step1.sh` and `score_step1.sh` run and score step 1, and `step1_analyse.py` applies its rule
 - `probe_step2.py` is step 2's reward probe (`--smoke` runs its checks K1-K4)
 - `scale_p2.py` is step 3's scaled-command scoring on the CPU harness (`--smoke` runs Q1-Q2)
+- `d4_phaseA.py`, `d4_phaseB.py`, `d4_traj.py`, `run_step4.sh` and `smoke_step4.py` are step 4's scoring, runs and checks; `td3.py` gained `weight_decay_actor`
+- `video/make_video.py` renders PPO, F2 and F2 shown its command x1.03 side by side on the P2 harness (`video/smoke.py` checks it)
 - `smoke.py`, `smoke.sh` are the smoke test (S1-S7 in `PREREG.md`), with outputs in `smoke/`
 - `run_queue.sh` runs the timed jobs one at a time and refuses to start if anything else is on the GPU
 - `runs/<name>/` holds `config.json`, `progress.jsonl` and `p2.json` per run. Checkpoints are not committed

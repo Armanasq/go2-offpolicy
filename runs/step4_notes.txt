@@ -1,2 +1,14 @@
 2026-12-16 03:40:12 +0330 start S4k2 (15772 MiB free)
 2026-12-16 03:41:41 +0330 end S4k2 EXIT 0 0 solver warnings
+2026-12-16 03:42:00 +0330 start S4d_s0 (15772 MiB free)
+2026-12-16 04:03:51 +0330 end S4d_s0 EXIT 0 19 solver warnings
+2026-12-16 04:03:51 +0330 start S4e_s0 (15772 MiB free)
+2026-12-16 04:35:51 +0330 end S4e_s0 EXIT 0 7 solver warnings
+2026-12-16 04:35:51 +0330 start S4a_s2 (15772 MiB free)
+2026-12-16 04:58:10 +0330 end S4a_s2 EXIT 0 2 solver warnings
+2026-12-16 04:58:10 +0330 start S4d_s1 (15785 MiB free)
+2026-12-16 05:19:52 +0330 end S4d_s1 EXIT 0 11 solver warnings
+2026-12-16 05:19:52 +0330 start S4e_s1 (15914 MiB free)
+2026-12-16 05:50:58 +0330 end S4e_s1 EXIT 0 9 solver warnings
+2026-12-16 05:50:58 +0330 start S4a_s3 (15914 MiB free)
+2026-12-16 06:12:41 +0330 end S4a_s3 EXIT 0 0 solver warnings
