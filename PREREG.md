@@ -223,3 +223,21 @@ Candidate mechanisms for phase B, written before phase A: AdamW weight decay 0.1
 ### Smoke test for phase A
 - A-K1, known answer from step 1: the phase A script's b for F2_s0's final checkpoint equals the value from results/d1.json (−0.016668…, mean of its 7 moving-command e_par) to 1e-12
 - A-K2: its plateau medians for F2_s0-s2 use the same checkpoints as results/d1_window.json (same file names)
+
+### Phase A result (recorded before phase B is registered)
+A1: a fixed point. F2's slopes of b after 10 M env steps are +0.00013 ± 0.00014, −0.00049 ± 0.00022 and +0.00040 ± 0.00020 per M steps, not all positive. A3: F2 plateau b −0.0185, −0.0188, −0.0206 (mean −0.0193, SD 0.0011), MDE 0.0042, below half of |b|, so phase B runs. A2 (descriptive): plateau b for clipping −0.0168 and −0.0120, support −0.0205 and −0.0210, kernel −0.0225 and −0.0217, control −0.0194.
+
+### Phase B: one factor at a time, training (registered now, before any phase B code ran)
+F2 settings, 21744 iterations (22.3 M env steps), checkpoints every 376 iterations, laptop GPU, one run at a time. Outcome: plateau b (median over checkpoints in [15 M, 22.3 M]); P2 plateau is also reported.
+- (d) actor weight decay 0: AdamW weight decay 0 for the actor only, critic unchanged at 0.1. Mechanism: decoupled decay shrinks the actor's weights by lr × wd = 3e-5 per update, a factor of about 0.52 over F2's 21744 actor updates if no gradient opposed it, which pulls actions toward zero. Seeds 0, 1
+- (e) float32: bf16 off for actor and critic. Mechanism: bf16 resolves about 0.4 % relative, the size of the 0.3-0.6 % reward the bias costs. Seeds 0, 1
+- (a') clipping, new seeds 2 and 3. Chosen because of A2, so only the two new seeds are compared with F2; step 1's seeds 0 and 1 are reported beside them, not pooled into the verdict
+
+Decision rule per arm: the factor causes part of the shortfall if the arm's mean plateau b is closer to zero than F2's (−0.0193) by more than 2 SE of the difference and by at least the MDE (0.0042). It removes the shortfall if, in addition, the arm's mean plateau |b| is at most 0.005. A factor that moves b away from zero by the same margins makes it worse. Anything else is "no detectable effect". SE of the difference uses the pooled SD of the arm's and F2's plateau b.
+
+Kill condition: none beyond the smoke test; the hardware control of step 1 (S1ctl_s0, b −0.0194) already lies within 0.0001 of F2 seed 0's b. Budget: 4 GPU-h for phase B, expected 6 runs × 25-40 min.
+
+### Smoke test for phase B (criteria fixed now)
+- B-K1, hand value: with weight_decay_actor = 0 and a zero gradient, one optimiser step leaves an actor parameter unchanged; with the default (0.1) it becomes p × (1 − 3e-4 × 0.1) to 1e-7 relative; the critic's optimiser still decays at 0.1
+- B-K2: with bf16 off, every Dense layer of actor and critic computes in float32 (dtype read from the modules), and a 400-iteration run completes on the laptop GPU with its peak memory reported
+- B-K3: with weight_decay_actor unset, the learner's optimisers are configured exactly as before (same weight decay for both), so F2 and step 1 runs are unchanged
