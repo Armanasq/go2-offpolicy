@@ -30,6 +30,8 @@ A re-run of F2 seed 0 on server B landed within 0.0006 of the original. `results
 
 Step 2 (registered before it ran, evaluation only) asked whether the reward itself prefers the slower gait. It does not. Each off-policy policy, shown its command scaled by 1.02-1.04, nearly removes its speed bias and earns 0.05-0.095 more reward per 5 s window against the true command (11-25 SE, all 5 policies); overshooting loses reward again. The optimiser stops short of the reward's optimum, by about 0.3-0.6 % of the reward. `results/step2.json` has every scale.
 
+Step 3 (registered) scored the same final policies on the CPU harness with the observed command scaled by a fixed 1.03. Off-policy P2 falls from 0.0170 to 0.0114 (−0.0056 ± 0.0005), below PPO's largest seed, so the under-speed is the whole off-policy excess. This recalibrates trained policies; it does not fix the learner. `results/step3.json` has the numbers.
+
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
 - `ppo_baseline.py` runs go2-rl `train.py` unchanged (run C's recipe) and writes here
@@ -38,6 +40,7 @@ Step 2 (registered before it ran, evaluation only) asked whether the reward itse
 - `analyse.py` computes time-to-target and applies the registered decision rule
 - `d1_decompose.py` splits P2 into along-command, cross-command and yaw error, `run_step1.sh` and `score_step1.sh` run and score step 1, and `step1_analyse.py` applies its rule
 - `probe_step2.py` is step 2's reward probe (`--smoke` runs its checks K1-K4)
+- `scale_p2.py` is step 3's scaled-command scoring on the CPU harness (`--smoke` runs Q1-Q2)
 - `smoke.py`, `smoke.sh` are the smoke test (S1-S7 in `PREREG.md`), with outputs in `smoke/`
 - `run_queue.sh` runs the timed jobs one at a time and refuses to start if anything else is on the GPU
 - `runs/<name>/` holds `config.json`, `progress.jsonl` and `p2.json` per run. Checkpoints are not committed

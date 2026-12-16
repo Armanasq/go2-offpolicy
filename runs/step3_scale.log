@@ -1,0 +1,9 @@
+P_s0 s=1.0 P2 0.01382 falls 0 s=1.03 P2 0.02065 falls 0
+P_s1 s=1.0 P2 0.01186 falls 0 s=1.03 P2 0.00885 falls 0
+P_s2 s=1.0 P2 0.01129 falls 0 s=1.03 P2 0.01636 falls 0
+F1_s0 s=1.0 P2 0.01646 falls 0 s=1.03 P2 0.00922 falls 0
+F1_s1 s=1.0 P2 0.01622 falls 0 s=1.03 P2 0.01212 falls 0
+F2_s0 s=1.0 P2 0.01463 falls 0 s=1.03 P2 0.00897 falls 0
+F2_s1 s=1.0 P2 0.01861 falls 0 s=1.03 P2 0.01319 falls 0
+F2_s2 s=1.0 P2 0.01883 falls 0 s=1.03 P2 0.01329 falls 0
+{"s": 1.03, "offpolicy_mean_at_s": 0.011356562144547366, "mean_diff": -0.005594320992457736, "se": 0.0004984700716902056, "ppo_max_at_1": 0.01382430203027073, "verdict": "the shortfall is the gap"}

@@ -179,3 +179,42 @@ The gain is small against the total: 0.3-0.6 % of the 15.4 reward in the window.
 
 ### GPU time, step 2
 Under 10 minutes on the laptop GPU, smoke test included (the smoke run compiled at 03:20 and the full run wrote its results at 03:25, local time). No server GPU was used.
+
+## Step 3: does removing the under-speed remove the plateau gap? (2026-12-16)
+
+Registered as step 3 of `PREREG.md` (commit 286ea0b) before any step 3 code ran. `scale_p2.py` scores each final policy on the CPU harness that defines P2, with the command the policy observes scaled by a fixed s = 1.03 (chosen from step 2's best scales before any scaled CPU result existed). P2 is scored against the true command.
+
+### Errors in this step
+None found.
+
+### Smoke test (`scale_p2.py --smoke`)
+
+| Check | Criterion | Measured | Result |
+|---|---|---|---|
+| Q1, known answer from step 1 | at s = 1 the wrapped controller gives F2_s0's published P2 0.014626163021548805 to 1e-12 | difference 0.0 | PASS |
+| Q2, accounting | the command slot of the policy's observation equals 1.03 × module 16's command | 0.103 for 0.1, difference 0.0 | PASS |
+
+No warnings.
+
+### Result
+
+| Policy | P2 at s = 1 | P2 at s = 1.03 | Difference |
+|---|---|---|---|
+| F1_s0 | 0.01646 | 0.00922 | −0.00724 |
+| F1_s1 | 0.01622 | 0.01212 | −0.00410 |
+| F2_s0 | 0.01463 | 0.00897 | −0.00566 |
+| F2_s1 | 0.01861 | 0.01319 | −0.00542 |
+| F2_s2 | 0.01883 | 0.01329 | −0.00554 |
+| P_s0 | 0.01382 | 0.02065 | +0.00683 |
+| P_s1 | 0.01186 | 0.00885 | −0.00301 |
+| P_s2 | 0.01129 | 0.01636 | +0.00507 |
+
+The 5 off-policy policies fall from a mean of 0.0170 to 0.0114, a paired difference of −0.0056 ± 0.0005 (11 SE). The mean at s = 1.03 is below PPO's largest seed (0.0138) and its mean (0.0123). **Verdict under the registered rule: the shortfall is the gap.** The under-speed found in step 1 accounts for all of the off-policy excess at the final checkpoints; what remains matches PPO. PPO's two unbiased seeds get worse when shown a faster command, and its one slow seed (P_s1, −0.010 m/s along the command) improves, as step 2 predicted. All s = 1 values equal step 1's. No falls. `results/step3.json` has the numbers.
+
+### What step 3 does not show
+- A fix of the learner. A scaled command recalibrates trained policies after the fact; it does not make the off-policy learner reach the reward's optimum. Why it stops short is still untested
+- That 1.03 is right for other commands, other checkpoints or other seeds. It was chosen from step 2 on these 10 commands and applied to the same policies
+- Plateau medians. Step 3 scores the final checkpoint of each run, not the 15-22.3 M median used in step 1
+
+### Compute, step 3
+CPU only, under 10 minutes on the laptop.
