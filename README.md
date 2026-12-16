@@ -34,6 +34,8 @@ Step 3 (registered) scored the same final policies on the CPU harness with the o
 
 Step 4 (registered in two phases) asked why the learner stops short. The bias is a fixed point: it does not shrink over the last 12 M env steps. Changing one factor at a time on two new seeds each, clipped exploration moves the speed error toward zero by 0.0049 ± 0.0011 m/s, replicating step 1's two seeds (+0.0049); that is about a quarter of the 0.019 m/s bias. Actor weight decay 0 (+0.0024 ± 0.0008) and float32 instead of bf16 (+0.0022 ± 0.0009) stay below the 0.0042 the design can detect. About three quarters of the under-speed remain unexplained. `results/step4b.json` has the numbers.
 
+A side-by-side video of PPO, F2 and F2 shown its command x1.03 (real rollouts on the P2 harness) and figures for steps 1-4 are on the project page: https://armanasq.github.io/go2-estimator-policy/ (section "Off-policy learning on the same task")
+
 ## Files
 - `td3.py` is the FastTD3 learner on go2-rl's MJX/Warp environment: replay buffer on the GPU, C51 twin critics, rollout and updates fused into one jitted scan, checkpoints exported in go2-rl's numpy policy layout
 - `ppo_baseline.py` runs go2-rl `train.py` unchanged (run C's recipe) and writes here
