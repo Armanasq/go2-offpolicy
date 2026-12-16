@@ -208,3 +208,18 @@ The CPU evaluation is deterministic for a given policy, so each paired differenc
 - Q2, accounting: at s = 1.03 the command passed to the policy's observation equals 1.03 × module 16's command at the first control call of a moving command
 - Budget: CPU only, under 10 minutes
 
+
+## Step 4. Why does the off-policy learner stop short of the reward's optimum? (2026-12-16, before any step 4 code ran)
+
+### Phase A: existing checkpoints only, CPU (registered now; phase B is registered after phase A's numbers exist)
+The outcome throughout step 4 is the under-speed itself, which is more direct than P2: b = mean signed along-command error over the 7 moving commands (m/s, negative = slow), and the turn shortfall over the 2 turns in place (rad/s), from d1_decompose.py on the CPU harness. A run's plateau value is the median over its checkpoints in [15 M, 22.3 M] env steps.
+
+- A1, fixed point or slow convergence: for each F2 run (s0-s2), b at every checkpoint from 10 M env steps on, and the least-squares slope of b against env steps with its SE. If all 3 slopes are positive by more than 2 SE and the extrapolated b = 0 lies before 44.6 M env steps (twice the training length), the bias is "still closing": phase B then tests longer training. Otherwise it is "a fixed point": phase B tests mechanisms.
+- A2, the step 1 arms on the bias measure: plateau b for S1a (clipping), S1b (support), S1c (kernel) and the control, against F2's three seeds. Descriptive; it may inform which mechanisms phase B tests, and phase B's registration will say so.
+- A3, answerability for phase B: the SD of plateau b over F2's 3 seeds. A 2-seed arm against 3 F2 seeds has MDE = 4.16 × SD × sqrt(1/2 + 1/3) (the step 1 formula). Phase B runs only if this MDE is at most half of F2's mean plateau |b|.
+
+Candidate mechanisms for phase B, written before phase A: AdamW weight decay 0.1 on the actor (pulls outputs toward smaller actions); bf16 matmuls (relative precision about 0.4 %, the size of the 0.3-0.6 % reward the bias costs); exploration noise (step 1's clipping arm was below its MDE on P2). The discount is ruled out: PPO also uses 0.97.
+
+### Smoke test for phase A
+- A-K1, known answer from step 1: the phase A script's b for F2_s0's final checkpoint equals the value from results/d1.json (−0.016668…, mean of its 7 moving-command e_par) to 1e-12
+- A-K2: its plateau medians for F2_s0-s2 use the same checkpoints as results/d1_window.json (same file names)
