@@ -210,8 +210,11 @@ def main(out, figure=None, phase_b=None):
         lines = [('Why does it stop short? One factor at a time, 2 seeds each', font(28, True), 22, dark),
                  (f"F2 plateau speed error {np.mean(B['F2_b']):+.4f} m/s (3 seeds); smallest detectable change {B['mde']:.4f}", font(19, True), 18, grey)]
         for k, v in B['arms'].items():
-            lines.append((f"{names[k]}: {v['mean_b']:+.4f} m/s, change {v['diff_toward_zero']:+.4f} +- {v['se']:.4f} -> {v['verdict']}", font(20, True), 12, grey))
-        put(card(lines), round(7 * FPS))
+            lines.append((f"{names[k]}: {v['mean_b']:+.4f} m/s, change {v['diff_toward_zero']:+.4f} ± {v['se']:.4f}  →  {v['verdict']}", font(20, True), 12, grey))
+        cl = B['arms']["a'"]['diff_toward_zero'] / abs(np.mean(B['F2_b']))
+        lines.append((f"Clipping the exploration noise explains about {cl:.0%} of the under-speed; the rest is not explained by any factor tested.",
+                      font(19, True), 0, dark))
+        put(card(lines), round(8 * FPS))
     proc.stdin.close(); assert proc.wait() == 0
     panel.r.close()                # before interpreter exit, or EGL frees the context after its display is gone
     meta.update(fps=FPS, frames=n, seconds=n / FPS, policies=[p[:3] for p in POLICIES], scenes=SCENES)
